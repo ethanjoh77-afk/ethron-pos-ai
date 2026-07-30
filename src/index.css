@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================
+   ETHRON POS AI — Design Tokens
+   Premium Apple + Stripe + Linear inspired
+   ============================================ */
+
+:root {
+  --radius: 1.125rem; /* 18px rounded cards */
+
+  /* Light mode */
+  --background: 0 0% 100%;
+  --foreground: 222 24% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 24% 12%;
+
+  --surface: 220 30% 98%;
+  --surface-foreground: 222 24% 12%;
+
+  --primary: 217 91% 55%;         /* Blue */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 160 84% 39%;       /* Emerald */
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 25 95% 53%;           /* Orange */
+  --accent-foreground: 0 0% 100%;
+
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+  --danger: 0 72% 51%;
+
+  --muted: 220 20% 95%;
+  --muted-foreground: 220 10% 45%;
+
+  --border: 220 20% 90%;
+  --input: 220 20% 90%;
+  --ring: 217 91% 55%;
+
+  --glass-bg: 255 255 255 / 0.6;
+  --glass-border: 255 255 255 / 0.4;
+}
+
+.dark {
+  --background: 222 28% 8%;
+  --foreground: 220 20% 96%;
+
+  --card: 222 24% 11%;
+  --card-foreground: 220 20% 96%;
+
+  --surface: 222 24% 13%;
+  --surface-foreground: 220 20% 96%;
+
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 28% 8%;
+
+  --secondary: 160 70% 45%;
+  --secondary-foreground: 222 28% 8%;
+
+  --accent: 25 90% 58%;
+  --accent-foreground: 222 28% 8%;
+
+  --success: 142 65% 50%;
+  --warning: 38 90% 55%;
+  --danger: 0 70% 58%;
+
+  --muted: 222 20% 16%;
+  --muted-foreground: 220 10% 65%;
+
+  --border: 222 20% 20%;
+  --input: 222 20% 20%;
+  --ring: 217 91% 60%;
+
+  --glass-bg: 20 20 30 / 0.55;
+  --glass-border: 255 255 255 / 0.08;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-surface: hsl(var(--surface));
+  --color-surface-foreground: hsl(var(--surface-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgb(var(--glass-bg));
+    border: 1px solid rgb(var(--glass-border));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .glass-card {
+    background: rgb(var(--glass-bg));
+    border: 1px solid rgb(var(--glass-border));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
+  }
+
+  .dark .glass-card {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "pos": "Sales (POS)",
+    "products": "Products",
+    "inventory": "Inventory",
+    "purchases": "Purchases",
+    "suppliers": "Suppliers",
+    "customers": "Customers",
+    "reports": "Reports",
+    "expenses": "Expenses",
+    "returns": "Returns",
+    "barcodeCenter": "Barcode Center",
+    "aiAssistant": "AI Assistant",
+    "settings": "Settings"
+  },
+  "common": {
+    "comingSoon": "Coming Soon",
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "loading": "Loading...",
+    "noData": "No data yet",
+    "confirm": "Confirm",
+    "back": "Back",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "welcomeBack": "Welcome back",
+    "signInSubtitle": "Sign in to manage your store"
+  },
+  "dashboard": {
+    "todaySales": "Today's Sales",
+    "todayProfit": "Today's Profit",
+    "todayTransactions": "Today's Transactions",
+    "monthlyRevenue": "Monthly Revenue",
+    "lowStock": "Low Stock Alerts",
+    "outOfStock": "Out of Stock",
+    "bestSelling": "Best Selling Products",
+    "recentSales": "Recent Sales",
+    "quickActions": "Quick Actions"
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "manager": "Manager",
+    "cashier": "Cashier",
+    "store_keeper": "Store Keeper"
+  }
+}

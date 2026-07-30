@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "dashboard": "Dashibodi",
+    "pos": "Mauzo (POS)",
+    "products": "Bidhaa",
+    "inventory": "Hifadhi ya Bidhaa",
+    "purchases": "Manunuzi",
+    "suppliers": "Wasambazaji",
+    "customers": "Wateja",
+    "reports": "Ripoti",
+    "expenses": "Matumizi",
+    "returns": "Marejesho",
+    "barcodeCenter": "Kituo cha Barcode",
+    "aiAssistant": "Msaidizi wa AI",
+    "settings": "Mipangilio"
+  },
+  "common": {
+    "comingSoon": "Inakuja Hivi Karibuni",
+    "search": "Tafuta",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "edit": "Hariri",
+    "add": "Ongeza",
+    "loading": "Inapakia...",
+    "noData": "Hakuna data bado",
+    "confirm": "Thibitisha",
+    "back": "Rudi",
+    "signOut": "Toka",
+    "language": "Lugha"
+  },
+  "auth": {
+    "signIn": "Ingia",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "welcomeBack": "Karibu tena",
+    "signInSubtitle": "Ingia kusimamia duka lako"
+  },
+  "dashboard": {
+    "todaySales": "Mauzo ya Leo",
+    "todayProfit": "Faida ya Leo",
+    "todayTransactions": "Miamala ya Leo",
+    "monthlyRevenue": "Mapato ya Mwezi",
+    "lowStock": "Tahadhari ya Bidhaa Kupungua",
+    "outOfStock": "Bidhaa Zimeisha",
+    "bestSelling": "Bidhaa Zinazouzwa Zaidi",
+    "recentSales": "Mauzo ya Hivi Karibuni",
+    "quickActions": "Vitendo vya Haraka"
+  },
+  "roles": {
+    "owner": "Mmiliki",
+    "admin": "Msimamizi Mkuu",
+    "manager": "Meneja",
+    "cashier": "Mtoa Huduma",
+    "store_keeper": "Mtunza Ghala"
+  }
+}
