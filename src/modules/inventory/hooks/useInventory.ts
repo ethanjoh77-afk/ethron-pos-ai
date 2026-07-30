@@ -1,15 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
-import { inventoryService } from '../api/inventoryService'
-import type { StockMovementType } from '@/types/database'
+import { inventoryService, type StockMovementInput } from '../api/inventoryService'
 import { toast } from '@/components/ui/toast'
 
-export function useStockMovements() {
+export function useStockMovements(productId?: string) {
   const businessId = useAuthStore((s) => s.business?.id)
 
   return useQuery({
-    queryKey: ['stock_movements', businessId],
-    queryFn: () => inventoryService.listMovements(businessId!),
+    queryKey: ['stock_movements', businessId, productId],
+    queryFn: () => inventoryService.getMovements(businessId!, productId),
     enabled: !!businessId,
   })
 }
@@ -19,13 +18,7 @@ export function useRecordStockMovement() {
   const businessId = useAuthStore((s) => s.business?.id)
 
   return useMutation({
-    mutationFn: (params: {
-      productId: string
-      movementType: StockMovementType
-      quantity: number
-      reason?: string
-      reference?: string
-    }) => inventoryService.recordMovement(params),
+    mutationFn: (input: StockMovementInput) => inventoryService.recordMovement(businessId!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })

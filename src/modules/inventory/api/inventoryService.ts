@@ -1,51 +1,41 @@
 import { supabase } from '@/lib/supabase'
-import type { StockMovementType, StockMovementWithProduct } from '@/types/database'
+import type { StockMovement, StockMovementWithProduct } from '@/types/database'
+
+export interface StockMovementInput {
+  product_id: string
+  movement_type: 'stock_in' | 'stock_out' | 'adjustment'
+  quantity: number
+  reason?: string
+  reference?: string
+}
 
 export const inventoryService = {
-  async listMovements(businessId: string, limit = 100): Promise<StockMovementWithProduct[]> {
-    const { data, error } = await supabase
+  async getMovements(businessId: string, productId?: string): Promise<StockMovementWithProduct[]> {
+    let query = supabase
       .from('stock_movements')
       .select('*, product:products(id, name, sku)')
       .eq('business_id', businessId)
-      .order('created_at', { ascending: false })
-      .limit(limit)
+
+    if (productId) {
+      query = query.eq('product_id', productId)
+    }
+
+    const { data, error } = await query.order('created_at', { ascending: false })
 
     if (error) throw error
     return (data as unknown as StockMovementWithProduct[]) ?? []
   },
 
-  async listMovementsForProduct(productId: string): Promise<StockMovementWithProduct[]> {
-    const { data, error } = await supabase
-      .from('stock_movements')
-      .select('*, product:products(id, name, sku)')
-      .eq('product_id', productId)
-      .order('created_at', { ascending: false })
-
-    if (error) throw error
-    return (data as unknown as StockMovementWithProduct[]) ?? []
-  },
-
-  /**
-   * Records a stock movement via the apply_stock_movement RPC, which keeps
-   * products.current_stock and the movement ledger atomically in sync.
-   * quantity should be positive for stock_in and negative for stock_out.
-   */
-  async recordMovement(params: {
-    productId: string
-    movementType: StockMovementType
-    quantity: number
-    reason?: string
-    reference?: string
-  }) {
+  async recordMovement(businessId: string, input: StockMovementInput): Promise<StockMovement> {
     const { data, error } = await supabase.rpc('apply_stock_movement', {
-      p_product_id: params.productId,
-      p_movement_type: params.movementType,
-      p_quantity: params.quantity,
-      p_reason: params.reason ?? null,
-      p_reference: params.reference ?? null,
+      p_product_id: input.product_id,
+      p_movement_type: input.movement_type,
+      p_quantity: input.quantity,
+      p_reason: input.reason,
+      p_reference: input.reference,
     } as never)
 
     if (error) throw error
-    return data
+    return data as unknown as StockMovement
   },
 }

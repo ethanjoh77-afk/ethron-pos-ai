@@ -24,7 +24,7 @@ export const productsService = {
   async list(businessId: string): Promise<ProductWithCategory[]> {
     const { data, error } = await supabase
       .from('products')
-      .select('*, category:categories(id, name, color)')
+      .select('*, category:categories(id, name, sku_prefix)')
       .eq('business_id', businessId)
       .order('created_at', { ascending: false })
 
