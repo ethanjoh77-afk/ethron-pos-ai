@@ -134,6 +134,52 @@ export interface StockMovementWithProduct extends StockMovement {
   product: Pick<Product, 'id' | 'name' | 'sku'> | null
 }
 
+export type PaymentMethod = 'cash' | 'card' | 'mobile_money' | 'bank' | 'mixed'
+export type SaleStatus = 'completed' | 'held' | 'cancelled' | 'refunded'
+
+export interface Customer {
+  id: string
+  business_id: string
+  name: string
+  phone: string | null
+  email: string | null
+  is_active: boolean
+  created_at: string
+}
+
+export interface Sale {
+  id: string
+  business_id: string
+  branch_id: string | null
+  cashier_id: string | null
+  customer_id: string | null
+  invoice_number: string
+  subtotal: number
+  discount_amount: number
+  tax_amount: number
+  total_amount: number
+  payment_method: PaymentMethod
+  status: SaleStatus
+  notes: string | null
+  created_at: string
+}
+
+export interface SaleItem {
+  id: string
+  sale_id: string
+  product_id: string | null
+  product_name: string
+  sku: string
+  quantity: number
+  unit_price: number
+  line_total: number
+}
+
+export interface SaleWithItems extends Sale {
+  items: SaleItem[]
+  customer: Pick<Customer, 'id' | 'name' | 'phone'> | null
+}
+
 export interface Database {
   public: {
     Tables: {
@@ -180,6 +226,24 @@ export interface Database {
         Update: Partial<StockMovement>
         Relationships: []
       }
+      customers: {
+        Row: Customer
+        Insert: Partial<Customer> & Pick<Customer, 'business_id' | 'name'>
+        Update: Partial<Customer>
+        Relationships: []
+      }
+      sales: {
+        Row: Sale
+        Insert: Partial<Sale> & Pick<Sale, 'business_id' | 'invoice_number'>
+        Update: Partial<Sale>
+        Relationships: []
+      }
+      sale_items: {
+        Row: SaleItem
+        Insert: Partial<SaleItem> & Pick<SaleItem, 'sale_id' | 'product_name' | 'sku' | 'quantity' | 'unit_price' | 'line_total'>
+        Update: Partial<SaleItem>
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: Record<string, never>
@@ -188,6 +252,8 @@ export interface Database {
       business_status: BusinessStatus
       stock_movement_type: StockMovementType
       product_status: ProductStatus
+      payment_method: PaymentMethod
+      sale_status: SaleStatus
     }
     CompositeTypes: Record<string, never>
   }

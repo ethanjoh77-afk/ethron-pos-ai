@@ -8,6 +8,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { useCategories, useCreateProduct, useUpdateProduct } from '../hooks/useProducts'
 import { productsService } from '../api/productsService'
 import { CategoryQuickAddDialog } from './CategoryQuickAddDialog'
+import { ProductImageUpload } from './ProductImageUpload'
 import type { Product } from '@/types/database'
 
 interface ProductFormDialogProps {
@@ -32,6 +33,7 @@ const emptyForm = {
   weight: '',
   expiry_date: '',
   status: 'active' as Product['status'],
+  image_url: null as string | null,
 }
 
 export function ProductFormDialog({ open, onClose, product }: ProductFormDialogProps) {
@@ -66,6 +68,7 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
         weight: product.weight != null ? String(product.weight) : '',
         expiry_date: product.expiry_date ?? '',
         status: product.status,
+        image_url: product.image_url,
       })
       setSkuPreview(product.sku)
     } else {
@@ -121,6 +124,7 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
       weight: form.weight ? parseFloat(form.weight) : null,
       expiry_date: form.expiry_date || null,
       status: form.status,
+      image_url: form.image_url,
     }
 
     if (isEditing && product) {
@@ -147,6 +151,14 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
         size="lg"
       >
         <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <Label>Picha ya Bidhaa</Label>
+            <ProductImageUpload
+              value={form.image_url}
+              onChange={(url) => update('image_url', url)}
+            />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <Label>Jina la Bidhaa *</Label>

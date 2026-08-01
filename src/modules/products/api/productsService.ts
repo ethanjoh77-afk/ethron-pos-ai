@@ -12,6 +12,7 @@ export interface ProductInput {
   selling_price: number
   min_stock: number
   max_stock?: number | null
+  image_url?: string | null
   description?: string | null
   expiry_date?: string | null
   color?: string | null
@@ -24,7 +25,7 @@ export const productsService = {
   async list(businessId: string): Promise<ProductWithCategory[]> {
     const { data, error } = await supabase
       .from('products')
-      .select('*, category:categories(id, name, sku_prefix)')
+      .select('*, category:categories(id, name, color)')
       .eq('business_id', businessId)
       .order('created_at', { ascending: false })
 

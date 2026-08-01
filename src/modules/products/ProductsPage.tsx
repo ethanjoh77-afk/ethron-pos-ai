@@ -125,8 +125,19 @@ export default function ProductsPage() {
                   return (
                     <tr key={p.id} className="border-b border-border last:border-0 hover:bg-muted/40">
                       <td className="px-4 py-3">
-                        <div className="font-medium">{p.name}</div>
-                        {p.brand && <div className="text-xs text-muted-foreground">{p.brand}</div>}
+                        <div className="flex items-center gap-3">
+                          <div className="h-10 w-10 shrink-0 rounded-lg bg-muted overflow-hidden flex items-center justify-center">
+                            {p.image_url ? (
+                              <img src={p.image_url} alt={p.name} className="h-full w-full object-cover" />
+                            ) : (
+                              <PackageX className="h-4 w-4 text-muted-foreground" />
+                            )}
+                          </div>
+                          <div>
+                            <div className="font-medium">{p.name}</div>
+                            {p.brand && <div className="text-xs text-muted-foreground">{p.brand}</div>}
+                          </div>
+                        </div>
                       </td>
                       <td className="px-4 py-3 font-mono text-xs">{p.sku}</td>
                       <td className="px-4 py-3">
