@@ -180,6 +180,30 @@ export interface SaleWithItems extends Sale {
   customer: Pick<Customer, 'id' | 'name' | 'phone'> | null
 }
 
+export type ExpenseCategory =
+  | 'rent'
+  | 'utilities'
+  | 'salaries'
+  | 'transport'
+  | 'supplies'
+  | 'maintenance'
+  | 'marketing'
+  | 'taxes'
+  | 'other'
+
+export interface Expense {
+  id: string
+  business_id: string
+  branch_id: string | null
+  category: ExpenseCategory
+  title: string
+  amount: number
+  expense_date: string
+  notes: string | null
+  created_by: string | null
+  created_at: string
+}
+
 export interface Database {
   public: {
     Tables: {
@@ -244,6 +268,12 @@ export interface Database {
         Update: Partial<SaleItem>
         Relationships: []
       }
+      expenses: {
+        Row: Expense
+        Insert: Partial<Expense> & Pick<Expense, 'business_id' | 'title' | 'amount'>
+        Update: Partial<Expense>
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: Record<string, never>
@@ -254,6 +284,7 @@ export interface Database {
       product_status: ProductStatus
       payment_method: PaymentMethod
       sale_status: SaleStatus
+      expense_category: ExpenseCategory
     }
     CompositeTypes: Record<string, never>
   }
