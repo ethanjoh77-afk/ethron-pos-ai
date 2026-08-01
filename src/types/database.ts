@@ -204,6 +204,35 @@ export interface Expense {
   created_at: string
 }
 
+export interface Return {
+  id: string
+  business_id: string
+  sale_id: string
+  return_number: string
+  reason: string
+  subtotal_returned: number
+  refund_amount: number
+  processed_by: string | null
+  created_at: string
+}
+
+export interface ReturnItem {
+  id: string
+  return_id: string
+  sale_item_id: string
+  product_id: string | null
+  product_name: string
+  sku: string
+  quantity_returned: number
+  unit_price: number
+  line_total: number
+}
+
+export interface ReturnWithItems extends Return {
+  items: ReturnItem[]
+  sale: Pick<Sale, 'id' | 'invoice_number' | 'total_amount' | 'created_at'> | null
+}
+
 export interface Database {
   public: {
     Tables: {
@@ -266,6 +295,18 @@ export interface Database {
         Row: SaleItem
         Insert: Partial<SaleItem> & Pick<SaleItem, 'sale_id' | 'product_name' | 'sku' | 'quantity' | 'unit_price' | 'line_total'>
         Update: Partial<SaleItem>
+        Relationships: []
+      }
+      returns: {
+        Row: Return
+        Insert: Partial<Return> & Pick<Return, 'business_id' | 'sale_id' | 'reason'>
+        Update: Partial<Return>
+        Relationships: []
+      }
+      return_items: {
+        Row: ReturnItem
+        Insert: Partial<ReturnItem> & Pick<ReturnItem, 'return_id' | 'sale_item_id' | 'product_name' | 'sku' | 'quantity_returned' | 'unit_price' | 'line_total'>
+        Update: Partial<ReturnItem>
         Relationships: []
       }
       expenses: {
