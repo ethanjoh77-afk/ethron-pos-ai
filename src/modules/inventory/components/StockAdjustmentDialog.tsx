@@ -8,7 +8,9 @@ import { useProducts } from '@/modules/products/hooks/useProducts'
 import { useRecordStockMovement } from '../hooks/useInventory'
 import type { StockMovementType } from '@/types/database'
 
-const MOVEMENT_LABELS: Record<Extract<StockMovementType, 'stock_in' | 'stock_out' | 'adjustment'>, string> = {
+type AdjustmentMovementType = Extract<StockMovementType, 'stock_in' | 'stock_out' | 'adjustment'>
+
+const MOVEMENT_LABELS: Record<AdjustmentMovementType, string> = {
   stock_in: 'Stock In (Ongeza)',
   stock_out: 'Stock Out (Ondoa)',
   adjustment: 'Marekebisho (Weka idadi mahususi)',
@@ -19,7 +21,7 @@ export function StockAdjustmentDialog({ open, onClose }: { open: boolean; onClos
   const recordMovement = useRecordStockMovement()
 
   const [productId, setProductId] = useState('')
-  const [movementType, setMovementType] = useState<StockMovementType>('stock_in')
+  const [movementType, setMovementType] = useState<AdjustmentMovementType>('stock_in')
   const [amount, setAmount] = useState('')
   const [reason, setReason] = useState('')
   const [reference, setReference] = useState('')
@@ -43,7 +45,7 @@ export function StockAdjustmentDialog({ open, onClose }: { open: boolean; onClos
     if (isNaN(numericAmount) || numericAmount <= 0) return
 
     let quantity = numericAmount
-    let type: StockMovementType = movementType
+    let type: AdjustmentMovementType = movementType
 
     if (movementType === 'stock_out') {
       quantity = -numericAmount
@@ -81,8 +83,8 @@ export function StockAdjustmentDialog({ open, onClose }: { open: boolean; onClos
 
         <div>
           <Label>Aina ya Uhamisho *</Label>
-          <Select value={movementType} onChange={(e) => setMovementType(e.target.value as StockMovementType)}>
-            {(Object.entries(MOVEMENT_LABELS) as [StockMovementType, string][]).map(([value, label]) => (
+          <Select value={movementType} onChange={(e) => setMovementType(e.target.value as AdjustmentMovementType)}>
+            {(Object.entries(MOVEMENT_LABELS) as [AdjustmentMovementType, string][]).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>

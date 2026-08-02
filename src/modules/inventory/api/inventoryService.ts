@@ -26,7 +26,7 @@ export const inventoryService = {
     return (data as unknown as StockMovementWithProduct[]) ?? []
   },
 
-  async recordMovement(businessId: string, input: StockMovementInput): Promise<StockMovement> {
+  async recordMovement(_businessId: string, input: StockMovementInput): Promise<StockMovement> {
     const { data, error } = await supabase.rpc('apply_stock_movement', {
       p_product_id: input.product_id,
       p_movement_type: input.movement_type,
