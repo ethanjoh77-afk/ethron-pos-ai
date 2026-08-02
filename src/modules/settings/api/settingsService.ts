@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase'
-import type { Business, Profile } from '@/types/database'
+import type { Business, Profile, UserRole } from '@/types/database'
 
 export interface BusinessUpdateInput {
   name?: string
@@ -11,6 +11,14 @@ export interface BusinessUpdateInput {
   tax_rate?: number
   default_language?: 'en' | 'sw'
   logo_url?: string | null
+}
+
+export interface CreateEmployeeInput {
+  email: string
+  password: string
+  full_name: string
+  phone?: string
+  role: UserRole
 }
 
 export const settingsService = {
@@ -35,5 +43,15 @@ export const settingsService = {
 
     if (error) throw error
     return (data as unknown as Profile[]) ?? []
+  },
+
+  async createEmployee(input: CreateEmployeeInput): Promise<Profile> {
+    const { data, error } = await supabase.functions.invoke('create-employee', {
+      body: input,
+    })
+
+    if (error) throw error
+    if (data?.error) throw new Error(data.error)
+    return data.profile as Profile
   },
 }

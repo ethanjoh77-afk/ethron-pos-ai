@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Building2, Users, Loader2, Moon, Sun, Globe } from 'lucide-react'
+import { Building2, Users, Loader2, Moon, Sun, Globe, UserPlus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Input, Label, Textarea } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { useAuthStore } from '@/stores/authStore'
 import { useTeamMembers, useUpdateBusiness } from './hooks/useSettings'
+import { CreateEmployeeDialog } from './components/CreateEmployeeDialog'
 
 export default function SettingsPage() {
   const { t, i18n } = useTranslation()
@@ -16,6 +17,8 @@ export default function SettingsPage() {
   const updateBusiness = useUpdateBusiness()
 
   const canEdit = profile?.role === 'owner' || profile?.role === 'admin'
+  const canManageTeam = canEdit
+  const [employeeDialogOpen, setEmployeeDialogOpen] = useState(false)
 
   const [form, setForm] = useState({
     name: '',
@@ -202,10 +205,18 @@ export default function SettingsPage() {
 
       {/* Team */}
       <div className="glass-card p-5 space-y-3">
-        <h2 className="text-sm font-semibold flex items-center gap-2">
-          <Users className="h-4 w-4" />
-          Timu ({team.length})
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold flex items-center gap-2">
+            <Users className="h-4 w-4" />
+            Timu ({team.length})
+          </h2>
+          {canManageTeam && (
+            <Button size="sm" onClick={() => setEmployeeDialogOpen(true)}>
+              <UserPlus className="h-3.5 w-3.5" />
+              Ongeza Mfanyakazi
+            </Button>
+          )}
+        </div>
         <div className="divide-y divide-border">
           {team.map((member) => (
             <div key={member.id} className="flex items-center justify-between py-2.5">
@@ -217,11 +228,9 @@ export default function SettingsPage() {
             </div>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground pt-1">
-          Kuongeza mtumiaji mpya wa timu: mwalike kupitia Supabase Authentication kwa sasa —
-          usimamizi kamili wa timu (invite kwa email) utaongezwa hivi karibuni.
-        </p>
       </div>
+
+      <CreateEmployeeDialog open={employeeDialogOpen} onClose={() => setEmployeeDialogOpen(false)} />
     </div>
   )
 }
