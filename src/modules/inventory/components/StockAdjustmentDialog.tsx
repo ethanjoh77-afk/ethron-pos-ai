@@ -54,8 +54,8 @@ export function StockAdjustmentDialog({ open, onClose }: { open: boolean; onClos
     }
 
     await recordMovement.mutateAsync({
-      productId,
-      movementType: type,
+      product_id: productId,
+      movement_type: type,
       quantity,
       reason: reason || undefined,
       reference: reference || undefined,
