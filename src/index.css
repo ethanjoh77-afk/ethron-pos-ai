@@ -151,3 +151,19 @@
     padding: 1rem;
   }
 }
+
+/* Print only barcode labels, hide everything else */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #barcode-labels,
+  #barcode-labels * {
+    visibility: visible;
+  }
+  #barcode-labels {
+    position: fixed;
+    inset: 0;
+    padding: 1rem;
+  }
+}
