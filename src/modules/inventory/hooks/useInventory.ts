@@ -22,6 +22,7 @@ export function useRecordStockMovement() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Stock imesasishwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),

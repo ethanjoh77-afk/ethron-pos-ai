@@ -22,6 +22,7 @@ export function useRecordPurchase() {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['suppliers', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Manunuzi yamerekodiwa na stock imesasishwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),

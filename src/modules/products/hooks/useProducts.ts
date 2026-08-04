@@ -32,6 +32,7 @@ export function useCreateCategory() {
       categoriesService.create(businessId!, name, skuPrefix, color),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Kategoria imeongezwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),
@@ -47,6 +48,7 @@ export function useCreateProduct() {
       productsService.create(businessId!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Bidhaa imeongezwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),
@@ -61,6 +63,7 @@ export function useUpdateProduct() {
     mutationFn: ({ id, input }: { id: string; input: Partial<ProductInput> }) => productsService.update(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Bidhaa imesasishwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),
@@ -75,6 +78,7 @@ export function useDeleteProduct() {
     mutationFn: (id: string) => productsService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Bidhaa imefutwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),

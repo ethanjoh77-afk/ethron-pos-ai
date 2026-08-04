@@ -22,3 +22,9 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
     },
   },
 })
+
+if (import.meta.env.DEV) {
+  // Kwa ajili ya pen-testing pekee — inafanya kazi tu kwenye dev mode (npm run dev),
+  // HAITAONEKANA kwenye production build (import.meta.env.DEV huwa false hapo).
+  ;(window as unknown as { supabase: typeof supabase }).supabase = supabase
+}

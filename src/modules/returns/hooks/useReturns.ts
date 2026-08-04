@@ -43,6 +43,7 @@ export function useCreateReturn() {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['already_returned_map'] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Marejesho yamekamilika, stock imesasishwa')
     },
     onError: (err: Error) => toast(err.message, 'error'),

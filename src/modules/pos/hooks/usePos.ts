@@ -47,6 +47,7 @@ export function useCompleteSale() {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['held_sales', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast(sale.status === 'held' ? 'Mauzo yamesimamishwa (Hold)' : 'Mauzo yamekamilika')
     },
     onError: (err: Error) => toast(err.message, 'error'),
@@ -73,6 +74,7 @@ export function useCompleteHeldSale() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['held_sales', businessId] })
+      queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
       toast('Mauzo yamekamilika')
     },
     onError: (err: Error) => toast(err.message, 'error'),
