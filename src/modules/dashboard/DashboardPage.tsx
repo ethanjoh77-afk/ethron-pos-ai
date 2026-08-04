@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   Wallet,
   TrendingUp,
@@ -20,44 +21,45 @@ import { useDashboardSummary } from './hooks/useDashboardSummary'
 import { KpiCard } from './components/KpiCard'
 import { WeeklySalesChart } from './components/WeeklySalesChart'
 
-const PAYMENT_LABELS: Record<string, string> = {
-  cash: 'Fedha Taslimu',
-  card: 'Kadi',
-  mobile_money: 'Mobile Money',
-  bank: 'Benki',
-  mixed: 'Mchanganyiko',
-}
-
 export default function DashboardPage() {
+  const { t } = useTranslation()
   const { data, isLoading } = useDashboardSummary()
 
+  const PAYMENT_LABELS: Record<string, string> = {
+    cash: t('dashboard.cash'),
+    card: t('dashboard.card'),
+    mobile_money: t('dashboard.mobileMoney'),
+    bank: t('dashboard.bank'),
+    mixed: t('dashboard.mixed'),
+  }
+
   if (isLoading || !data) {
-    return <div className="py-16 text-center text-sm text-muted-foreground">Inapakia dashibodi...</div>
+    return <div className="py-16 text-center text-sm text-muted-foreground">{t('dashboard.loadingDashboard')}</div>
   }
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-semibold">Dashibodi</h1>
-        <p className="text-sm text-muted-foreground">Muhtasari wa biashara yako</p>
+        <h1 className="text-lg font-semibold">{t('dashboard.title')}</h1>
+        <p className="text-sm text-muted-foreground">{t('dashboard.overview')}</p>
       </div>
 
       {/* Primary KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard icon={Wallet} label="Mauzo ya Leo" value={formatCurrency(data.todaySales)} tone="primary" />
-        <KpiCard icon={TrendingUp} label="Faida ya Leo" value={formatCurrency(data.todayProfit)} tone="success" />
-        <KpiCard icon={Receipt} label="Miamala ya Leo" value={String(data.todayTransactions)} tone="warning" />
-        <KpiCard icon={CalendarDays} label="Mapato ya Mwezi" value={formatCurrency(data.monthRevenue)} tone="primary" />
+        <KpiCard icon={Wallet} label={t('dashboard.todaySales')} value={formatCurrency(data.todaySales)} tone="primary" />
+        <KpiCard icon={TrendingUp} label={t('dashboard.todayProfit')} value={formatCurrency(data.todayProfit)} tone="success" />
+        <KpiCard icon={Receipt} label={t('dashboard.todayTransactions')} value={String(data.todayTransactions)} tone="warning" />
+        <KpiCard icon={CalendarDays} label={t('dashboard.monthlyRevenue')} value={formatCurrency(data.monthRevenue)} tone="primary" />
       </div>
 
       {/* Secondary stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard icon={Package} label="Jumla ya Bidhaa" value={String(data.totalProducts)} tone="primary" />
-        <KpiCard icon={Layers} label="Kategoria" value={String(data.totalCategories)} tone="primary" />
-        <KpiCard icon={Boxes} label="Thamani ya Stock" value={formatCurrency(data.stockValue)} tone="success" />
+        <KpiCard icon={Package} label={t('dashboard.totalProducts')} value={String(data.totalProducts)} tone="primary" />
+        <KpiCard icon={Layers} label={t('dashboard.categories')} value={String(data.totalCategories)} tone="primary" />
+        <KpiCard icon={Boxes} label={t('dashboard.stockValue')} value={formatCurrency(data.stockValue)} tone="success" />
         <KpiCard
           icon={AlertTriangle}
-          label="Stock Kupungua / Imeisha"
+          label={t('dashboard.lowStock')}
           value={`${data.lowStockCount} / ${data.outOfStockCount}`}
           tone={data.outOfStockCount > 0 ? 'danger' : data.lowStockCount > 0 ? 'warning' : 'success'}
         />
@@ -68,19 +70,19 @@ export default function DashboardPage() {
         <Link to="/pos">
           <Button size="sm">
             <ShoppingCart className="h-3.5 w-3.5" />
-            Anza Mauzo
+            {t('dashboard.startSale')}
           </Button>
         </Link>
         <Link to="/products">
           <Button size="sm" variant="outline">
             <PackagePlus className="h-3.5 w-3.5" />
-            Ongeza Bidhaa
+            {t('dashboard.addProduct')}
           </Button>
         </Link>
         <Link to="/inventory">
           <Button size="sm" variant="outline">
             <Boxes className="h-3.5 w-3.5" />
-            Sasisha Stock
+            {t('dashboard.updateStock')}
           </Button>
         </Link>
       </div>
@@ -92,11 +94,11 @@ export default function DashboardPage() {
         <div className="glass-card p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-warning" />
-            Tahadhari ya Stock
+            {t('dashboard.stockAlert')}
           </h3>
           {data.lowStockProducts.length === 0 ? (
             <p className="text-sm text-muted-foreground py-6 text-center">
-              Bidhaa zote zina stock ya kutosha
+              {t('dashboard.allStockGood')}
             </p>
           ) : (
             <div className="space-y-2">
@@ -110,10 +112,10 @@ export default function DashboardPage() {
                     {p.currentStock <= 0 ? (
                       <>
                         <PackageX className="h-3 w-3" />
-                        Imeisha
+                        {t('dashboard.outOfStock')}
                       </>
                     ) : (
-                      `${p.currentStock} / min ${p.minStock}`
+                      t('dashboard.stockCount', { current: p.currentStock, min: p.minStock })
                     )}
                   </Badge>
                 </div>
@@ -128,10 +130,10 @@ export default function DashboardPage() {
         <div className="glass-card p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
             <Trophy className="h-4 w-4 text-warning" />
-            Bidhaa Zinazouzwa Zaidi
+            {t('dashboard.topProducts')}
           </h3>
           {data.topProducts.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-6 text-center">Bado hakuna mauzo</p>
+            <p className="text-sm text-muted-foreground py-6 text-center">{t('dashboard.noSales')}</p>
           ) : (
             <div className="space-y-2">
               {data.topProducts.map((p, i) => (
@@ -141,7 +143,7 @@ export default function DashboardPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium truncate">{p.name}</p>
-                    <p className="text-xs text-muted-foreground">{p.quantitySold} vipande viliuzwa</p>
+                    <p className="text-xs text-muted-foreground">{p.quantitySold} {t('dashboard.unitsSold')}</p>
                   </div>
                   <span className="font-medium shrink-0">{formatCurrency(p.revenue)}</span>
                 </div>
@@ -152,9 +154,9 @@ export default function DashboardPage() {
 
         {/* Recent sales */}
         <div className="glass-card p-4">
-          <h3 className="text-sm font-semibold mb-3">Mauzo ya Hivi Karibuni</h3>
+          <h3 className="text-sm font-semibold mb-3">{t('dashboard.recentSales')}</h3>
           {data.recentSales.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-6 text-center">Bado hakuna mauzo</p>
+            <p className="text-sm text-muted-foreground py-6 text-center">{t('dashboard.noSales')}</p>
           ) : (
             <div className="space-y-2">
               {data.recentSales.map((s) => (

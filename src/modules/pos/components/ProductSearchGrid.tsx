@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Search, Plus, PackageX } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -8,6 +9,7 @@ import { useCartStore } from '../store/cartStore'
 import type { ProductWithCategory } from '@/types/database'
 
 export function ProductSearchGrid() {
+  const { t } = useTranslation()
   const { data: products = [] } = useProducts()
   const { data: categories = [] } = useCategories()
   const addProduct = useCartStore((s) => s.addProduct)
@@ -55,7 +57,7 @@ export function ProductSearchGrid() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Tafuta bidhaa au skani barcode..."
+          placeholder={t('pos.searchOrScan')}
           className="pl-10 h-11"
           autoFocus
         />
@@ -69,7 +71,7 @@ export function ProductSearchGrid() {
             !categoryId ? 'bg-primary text-primary-foreground border-primary' : 'border-border hover:bg-muted'
           )}
         >
-          Zote
+          {t('pos.allCategories')}
         </button>
         {categories.map((c) => (
           <button
@@ -91,7 +93,7 @@ export function ProductSearchGrid() {
         {filtered.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center py-16 text-muted-foreground">
             <PackageX className="h-8 w-8 mb-2" />
-            <p className="text-sm">Hakuna bidhaa zinazolingana</p>
+            <p className="text-sm">{t('pos.noMatchingProducts')}</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -119,7 +121,7 @@ export function ProductSearchGrid() {
                       {formatCurrency(p.selling_price)}
                     </span>
                     <Badge variant={isOut ? 'danger' : 'muted'} className="text-[10px] px-1.5 py-0.5">
-                      {isOut ? 'Imeisha' : `Stock: ${p.current_stock}`}
+                      {isOut ? t('pos.outOfStock') : t('pos.stockCount', { count: p.current_stock })}
                     </Badge>
                   </div>
                 </button>

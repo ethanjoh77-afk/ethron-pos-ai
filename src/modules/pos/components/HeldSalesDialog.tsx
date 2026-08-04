@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { PauseCircle, Play, CheckCircle2, XCircle } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -7,6 +8,7 @@ import { useCartStore } from '../store/cartStore'
 import type { SaleWithItems } from '@/types/database'
 
 export function HeldSalesDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useTranslation()
   const { data: heldSales = [], isLoading } = useHeldSales()
   const cancelHeld = useCancelHeldSale()
   const completeHeld = useCompleteHeldSale()
@@ -35,13 +37,13 @@ export function HeldSalesDialog({ open, onClose }: { open: boolean; onClose: () 
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title="Mauzo Yaliyosimamishwa (Hold)" size="lg">
+    <Dialog open={open} onClose={onClose} title={t('pos.heldSalesTitle')} size="lg">
       {isLoading ? (
-        <div className="py-10 text-center text-sm text-muted-foreground">Inapakia...</div>
+        <div className="py-10 text-center text-sm text-muted-foreground">{t('common.loading')}</div>
       ) : heldSales.length === 0 ? (
         <div className="py-10 flex flex-col items-center text-center text-muted-foreground">
           <PauseCircle className="h-8 w-8 mb-2" />
-          <p className="text-sm">Hakuna mauzo yaliyosimamishwa</p>
+          <p className="text-sm">{t('pos.noHeldSales')}</p>
         </div>
       ) : (
         <div className="space-y-2 max-h-[60vh] overflow-y-auto">
@@ -55,13 +57,13 @@ export function HeldSalesDialog({ open, onClose }: { open: boolean; onClose: () 
                 <p className="text-sm font-semibold">{formatCurrency(sale.total_amount)}</p>
               </div>
               <p className="text-xs text-muted-foreground">
-                {sale.items.length} bidhaa
+                {t('pos.itemsCount', { count: sale.items.length })}
                 {sale.customer && ` · ${sale.customer.name}`}
               </p>
               <div className="flex gap-2 pt-1">
                 <Button size="sm" variant="outline" className="flex-1" onClick={() => resumeIntoCart(sale)}>
                   <Play className="h-3.5 w-3.5" />
-                  Endelea (Cart)
+                  {t('pos.resumeCart')}
                 </Button>
                 <Button
                   size="sm"
@@ -71,7 +73,7 @@ export function HeldSalesDialog({ open, onClose }: { open: boolean; onClose: () 
                   disabled={completeHeld.isPending}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Kamilisha (Cash)
+                  {t('pos.completeCash')}
                 </Button>
                 <Button
                   size="sm"

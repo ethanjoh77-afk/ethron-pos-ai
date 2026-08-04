@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { PauseCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useHeldSales } from './hooks/usePos'
@@ -7,6 +8,7 @@ import { CartPanel } from './components/CartPanel'
 import { HeldSalesDialog } from './components/HeldSalesDialog'
 
 export default function PosPage() {
+  const { t } = useTranslation()
   const { data: heldSales = [] } = useHeldSales()
   const [heldDialogOpen, setHeldDialogOpen] = useState(false)
 
@@ -14,12 +16,12 @@ export default function PosPage() {
     <div className="h-[calc(100vh-6rem)] flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h1 className="text-lg font-semibold">Mauzo (POS)</h1>
-          <p className="text-sm text-muted-foreground">Bonyeza bidhaa kuiongeza kwenye cart</p>
+          <h1 className="text-lg font-semibold">{t('pos.pageTitle')}</h1>
+          <p className="text-sm text-muted-foreground">{t('pos.pageSubtitle')}</p>
         </div>
         <Button variant="outline" onClick={() => setHeldDialogOpen(true)}>
           <PauseCircle className="h-4 w-4" />
-          Held ({heldSales.length})
+          {t('pos.heldCount', { count: heldSales.length })}
         </Button>
       </div>
 

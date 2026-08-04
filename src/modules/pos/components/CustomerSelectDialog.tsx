@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { UserPlus, X } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Input, Label } from '@/components/ui/input'
@@ -14,6 +15,7 @@ export function CustomerSelectDialog({
   onClose: () => void
   onSelect: (customerId: string | null) => void
 }) {
+  const { t } = useTranslation()
   const { data: customers = [] } = useCustomers()
   const createCustomer = useCreateCustomer()
   const [search, setSearch] = useState('')
@@ -37,7 +39,7 @@ export function CustomerSelectDialog({
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title="Chagua Mteja" size="sm">
+    <Dialog open={open} onClose={onClose} title={t('pos.selectCustomer')} size="sm">
       <div className="space-y-3">
         <button
           onClick={() => {
@@ -46,7 +48,7 @@ export function CustomerSelectDialog({
           }}
           className="w-full text-left text-sm px-3 py-2.5 rounded-xl border border-border hover:bg-muted transition"
         >
-          Mteja wa Kawaida (Walk-in)
+          {t('pos.walkInLabel')}
         </button>
 
         {!showNewForm ? (
@@ -54,7 +56,7 @@ export function CustomerSelectDialog({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tafuta mteja..."
+              placeholder={t('pos.searchCustomer')}
             />
             <div className="max-h-56 overflow-y-auto space-y-1">
               {filtered.map((c) => (
@@ -73,21 +75,21 @@ export function CustomerSelectDialog({
             </div>
             <Button type="button" variant="outline" className="w-full" onClick={() => setShowNewForm(true)}>
               <UserPlus className="h-4 w-4" />
-              Ongeza Mteja Mpya
+              {t('pos.addNewCustomer')}
             </Button>
           </>
         ) : (
           <form onSubmit={handleCreate} className="space-y-3 border-t border-border pt-3">
             <div className="flex items-center justify-between">
-              <Label className="mb-0">Mteja Mpya</Label>
+              <Label className="mb-0">{t('pos.newCustomer')}</Label>
               <button type="button" onClick={() => setShowNewForm(false)} className="text-muted-foreground">
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Jina" required autoFocus />
-            <Input value={newPhone} onChange={(e) => setNewPhone(e.target.value)} placeholder="Namba ya simu (hiari)" />
+            <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={t('pos.namePlaceholder')} required autoFocus />
+            <Input value={newPhone} onChange={(e) => setNewPhone(e.target.value)} placeholder={t('pos.phoneOptionalPlaceholder')} />
             <Button type="submit" className="w-full" disabled={createCustomer.isPending}>
-              Hifadhi na Chagua
+              {t('pos.saveAndSelect')}
             </Button>
           </form>
         )}

@@ -1,12 +1,14 @@
+import { useTranslation } from 'react-i18next'
 import { formatCurrency } from '@/lib/utils'
 import type { DashboardWeeklyPoint } from '../api/dashboardService'
 
 export function WeeklySalesChart({ data }: { data: DashboardWeeklyPoint[] }) {
+  const { t } = useTranslation()
   const max = Math.max(...data.map((d) => d.total), 1)
 
   return (
     <div className="glass-card p-4">
-      <h3 className="text-sm font-semibold mb-4">Mauzo ya Wiki (Siku 7)</h3>
+      <h3 className="text-sm font-semibold mb-4">{t('dashboard.weeklySales')}</h3>
       <div className="flex items-end justify-between gap-2 h-40">
         {data.map((point, i) => {
           const heightPct = Math.max((point.total / max) * 100, point.total > 0 ? 4 : 0)

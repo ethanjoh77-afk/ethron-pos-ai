@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Minus, Plus, Trash2, ShoppingCart, User, PauseCircle, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
@@ -12,17 +13,18 @@ import { ReceiptDialog } from './ReceiptDialog'
 import type { PaymentMethod } from '@/types/database'
 import { salesService } from '../api/posService'
 
-const PAYMENT_OPTIONS: { value: PaymentMethod; label: string }[] = [
-  { value: 'cash', label: 'Fedha Taslimu' },
-  { value: 'card', label: 'Kadi' },
-  { value: 'mobile_money', label: 'Mobile Money' },
-  { value: 'bank', label: 'Benki' },
-  { value: 'mixed', label: 'Mchanganyiko' },
-]
-
 export function CartPanel() {
+  const { t } = useTranslation()
   const business = useAuthStore((s) => s.business)
   const { data: customers = [] } = useCustomers()
+
+  const PAYMENT_OPTIONS: { value: PaymentMethod; label: string }[] = [
+    { value: 'cash', label: t('pos.cash') },
+    { value: 'card', label: t('pos.card') },
+    { value: 'mobile_money', label: t('pos.mobileMoney') },
+    { value: 'bank', label: t('pos.bank') },
+    { value: 'mixed', label: t('pos.mixed') },
+  ]
 
   const lines = useCartStore((s) => s.lines)
   const discountAmount = useCartStore((s) => s.discountAmount)
@@ -76,7 +78,7 @@ export function CartPanel() {
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-semibold flex items-center gap-2">
           <ShoppingCart className="h-4 w-4" />
-          Cart ({lines.length})
+          {t('pos.cartTitle', { count: lines.length })}
         </h2>
         {lines.length > 0 && (
           <button
@@ -84,7 +86,7 @@ export function CartPanel() {
             className="text-xs text-muted-foreground hover:text-danger flex items-center gap-1"
           >
             <XCircle className="h-3.5 w-3.5" />
-            Futa Yote
+            {t('pos.clearAll')}
           </button>
         )}
       </div>
@@ -93,7 +95,7 @@ export function CartPanel() {
         {lines.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center text-muted-foreground py-10">
             <ShoppingCart className="h-8 w-8 mb-2" />
-            <p className="text-sm">Bonyeza bidhaa kuiongeza hapa</p>
+            <p className="text-sm">{t('pos.emptyCartHint')}</p>
           </div>
         ) : (
           lines.map((line) => (
@@ -138,12 +140,12 @@ export function CartPanel() {
           className="w-full flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-border hover:bg-muted transition"
         >
           <User className="h-3.5 w-3.5 text-muted-foreground" />
-          {selectedCustomer ? selectedCustomer.name : 'Mteja wa Kawaida (Walk-in)'}
+          {selectedCustomer ? selectedCustomer.name : t('pos.walkInLabel')}
         </button>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Punguzo (Discount)</label>
+            <label className="text-xs text-muted-foreground mb-1 block">{t('pos.discountInputLabel')}</label>
             <Input
               type="number"
               min="0"
@@ -154,7 +156,7 @@ export function CartPanel() {
             />
           </div>
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Malipo</label>
+            <label className="text-xs text-muted-foreground mb-1 block">{t('pos.paymentLabel')}</label>
             <Select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}>
               {PAYMENT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -169,26 +171,26 @@ export function CartPanel() {
           rows={2}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Maelezo (hiari)..."
+          placeholder={t('pos.notesPlaceholder')}
         />
 
         <div className="space-y-1 text-sm">
           <div className="flex justify-between text-muted-foreground">
-            <span>Jumla ndogo</span>
+            <span>{t('pos.subtotal')}</span>
             <span>{formatCurrency(subtotal)}</span>
           </div>
           {discountAmount > 0 && (
             <div className="flex justify-between text-muted-foreground">
-              <span>Punguzo</span>
+              <span>{t('pos.discount')}</span>
               <span>-{formatCurrency(discountAmount)}</span>
             </div>
           )}
           <div className="flex justify-between text-muted-foreground">
-            <span>Kodi (VAT {taxRate}%)</span>
+            <span>{t('pos.taxWithRate', { rate: taxRate })}</span>
             <span>{formatCurrency(taxAmount)}</span>
           </div>
           <div className="flex justify-between font-semibold text-base border-t border-border pt-1.5">
-            <span>Jumla Kuu</span>
+            <span>{t('pos.grandTotal')}</span>
             <span>{formatCurrency(total)}</span>
           </div>
         </div>
@@ -201,14 +203,14 @@ export function CartPanel() {
             disabled={lines.length === 0 || completeSale.isPending}
           >
             <PauseCircle className="h-4 w-4" />
-            Hold
+            {t('pos.hold')}
           </Button>
           <Button
             className="flex-[2]"
             onClick={() => handleCheckout('completed')}
             disabled={lines.length === 0 || completeSale.isPending}
           >
-            Kamilisha Mauzo
+            {t('pos.completeSale')}
           </Button>
         </div>
       </div>
