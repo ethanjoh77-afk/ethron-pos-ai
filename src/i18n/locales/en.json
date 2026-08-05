@@ -352,46 +352,206 @@
   },
   "customers": {
     "title": "Customers",
-    "subtitle": "Manage your customers",
-    "search": "Search customers...",
+    "subtitle": "{{count}} customers registered",
     "addCustomer": "Add Customer",
-    "editCustomer": "Edit Customer",
-    "deleteCustomer": "Delete Customer",
-    "customerName": "Customer Name",
-    "phone": "Phone Number",
-    "email": "Email Address",
-    "address": "Address",
-    "totalPurchases": "Total Purchases",
-    "totalSpent": "Total Amount Spent",
-    "lastPurchase": "Last Purchase",
-    "status": "Status",
+    "searchPlaceholder": "Search by name, phone, or email...",
+    "loading": "Loading...",
+    "noCustomersFound": "No matching customers",
+    "noCustomersHint": "Try changing your search or add a new customer.",
+    "table": {
+      "customer": "Customer",
+      "contact": "Contact",
+      "purchases": "Purchases",
+      "totalSpent": "Total Spent",
+      "lastPurchase": "Last Purchase",
+      "status": "Status",
+      "actions": "Actions"
+    },
     "active": "Active",
     "inactive": "Inactive",
-    "save": "Save",
-    "update": "Update",
-    "cancel": "Cancel",
-    "actions": "Actions"
+    "historyAria": "History",
+    "editAria": "Edit",
+    "deleteAria": "Delete",
+    "deleteTitle": "Delete Customer",
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? Their past sales will not be deleted, they'll remain without a customer.",
+    "form": {
+      "editTitle": "Edit Customer",
+      "addTitle": "Add Customer",
+      "name": "Full Name *",
+      "namePlaceholder": "Customer name",
+      "phone": "Phone",
+      "phonePlaceholder": "07XXXXXXXX",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "status": "Status",
+      "saveChanges": "Save Changes",
+      "addCustomer": "Add Customer"
+    },
+    "history": {
+      "titlePrefix": "Purchase History — {{name}}",
+      "totalSpent": "Total spent: {{amount}}",
+      "loading": "Loading...",
+      "noPurchases": "No purchases yet",
+      "noPurchasesHint": "This customer hasn't made any sales yet.",
+      "paymentMethods": {
+        "cash": "Cash",
+        "card": "Card",
+        "mobile_money": "Mobile Money",
+        "bank": "Bank",
+        "mixed": "Mixed"
+      },
+      "status": {
+        "completed": "Completed",
+        "held": "Held",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      }
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Detailed reports on sales, profit, products, and stock",
+    "tabs": {
+      "sales": "Sales",
+      "profit": "Profit",
+      "products": "Products",
+      "stock": "Stock Movement"
+    },
+    "dateRange": {
+      "from": "From",
+      "to": "To",
+      "today": "Today",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month",
+      "lastMonth": "Last Month"
+    },
+    "groupBy": {
+      "day": "By Day",
+      "week": "By Week",
+      "month": "By Month"
+    },
+    "loading": "Loading...",
+    "noDataInRange": "No data for this period",
+    "export": {
+      "pdf": "PDF",
+      "excel": "Excel",
+      "csv": "CSV"
+    },
+    "sales": {
+      "exportTitle": "Sales Report",
+      "exportFilePrefix": "sales-report",
+      "noSales": "No sales in this period",
+      "columns": {
+        "period": "Period",
+        "transactions": "Transactions",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "tax": "Tax",
+        "total": "Total"
+      },
+      "total": "Total"
+    },
+    "profit": {
+      "exportTitle": "Profit Report",
+      "exportFilePrefix": "profit-report",
+      "noSales": "No sales in this period",
+      "infoBanner": "Cost is calculated using the CURRENT buying price of each product, not the actual price on the day of sale. If you change the buying price, past reports will change too when reloaded.",
+      "columns": {
+        "period": "Period",
+        "revenue": "Revenue",
+        "cost": "Cost",
+        "profit": "Profit",
+        "marginPct": "Margin %"
+      },
+      "total": "Total"
+    },
+    "products": {
+      "exportTitle": "Product Report",
+      "exportFilePrefix": "product-report",
+      "noSales": "No sales in this period",
+      "top": "Top Performers",
+      "bottom": "Lowest Performers",
+      "unitsSold": "{{count}} units",
+      "profitSuffix": "profit",
+      "columns": {
+        "rank": "Rank",
+        "product": "Product",
+        "sku": "SKU",
+        "quantitySold": "Quantity Sold",
+        "revenue": "Revenue",
+        "profit": "Profit"
+      }
+    },
+    "stock": {
+      "exportTitle": "Stock Movement Report",
+      "exportFilePrefix": "stock-report",
+      "noMovements": "No stock movement in this period",
+      "allTypes": "All Types",
+      "movementTypes": {
+        "opening": "Opening",
+        "stock_in": "Purchase/Increase",
+        "stock_out": "Decrease",
+        "adjustment": "Adjustment",
+        "sale": "Sale",
+        "return": "Return",
+        "transfer": "Transfer"
+      },
+      "columns": {
+        "date": "Date",
+        "product": "Product",
+        "sku": "SKU",
+        "type": "Type",
+        "quantity": "Quantity",
+        "beforeAfter": "Before → After",
+        "reference": "Reference"
+      },
+      "stockBefore": "Stock Before",
+      "stockAfter": "Stock After"
+    }
   },
   "expenses": {
     "title": "Expenses",
-    "subtitle": "Track business expenses",
+    "subtitle": "Total expenses: {{amount}}",
     "addExpense": "Add Expense",
-    "editExpense": "Edit Expense",
-    "deleteExpense": "Delete Expense",
-    "search": "Search expenses...",
-    "expenseName": "Expense Name",
-    "category": "Category",
-    "amount": "Amount",
-    "date": "Date",
-    "description": "Description",
-    "paymentMethod": "Payment Method",
-    "recordedBy": "Recorded By",
-    "totalExpenses": "Total Expenses",
-    "todayExpenses": "Today's Expenses",
-    "monthlyExpenses": "Monthly Expenses",
-    "save": "Save",
-    "update": "Update",
-    "cancel": "Cancel",
-    "actions": "Actions"
+    "allCategories": "All Categories",
+    "loading": "Loading...",
+    "noExpensesInRange": "No expenses in this period",
+    "noExpensesHint": "Try changing the period/category, or add a new expense.",
+    "table": {
+      "date": "Date",
+      "title": "Title",
+      "category": "Category",
+      "amount": "Amount",
+      "actions": "Actions"
+    },
+    "total": "Total",
+    "editAria": "Edit",
+    "deleteAria": "Delete",
+    "deleteTitle": "Delete Expense",
+    "deleteConfirm": "Are you sure you want to delete \"{{title}}\"?",
+    "form": {
+      "editTitle": "Edit Expense",
+      "addTitle": "Add Expense",
+      "titleLabel": "Expense Title *",
+      "titlePlaceholder": "e.g. April rent",
+      "category": "Category *",
+      "amount": "Amount (TZS) *",
+      "date": "Date *",
+      "notes": "Notes (optional)",
+      "notesPlaceholder": "More details...",
+      "saveChanges": "Save Changes",
+      "addExpense": "Add Expense"
+    },
+    "categories": {
+      "rent": "Building Rent",
+      "utilities": "Electricity/Water",
+      "salaries": "Salaries",
+      "transport": "Transport",
+      "supplies": "Supplies",
+      "maintenance": "Maintenance",
+      "marketing": "Marketing",
+      "taxes": "Government Tax",
+      "other": "Other"
+    }
   }
 }

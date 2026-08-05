@@ -1,11 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Input, Label, Textarea } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { useCreateExpense, useUpdateExpense } from '../hooks/useExpenses'
-import { EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABELS } from '../constants'
+import { EXPENSE_CATEGORIES } from '../constants'
 import type { Expense, ExpenseCategory } from '@/types/database'
 
 interface ExpenseFormDialogProps {
@@ -28,6 +29,7 @@ const emptyForm = {
 }
 
 export function ExpenseFormDialog({ open, onClose, expense }: ExpenseFormDialogProps) {
+  const { t } = useTranslation()
   const isEditing = !!expense
   const createExpense = useCreateExpense()
   const updateExpense = useUpdateExpense()
@@ -73,40 +75,40 @@ export function ExpenseFormDialog({ open, onClose, expense }: ExpenseFormDialogP
   const isSaving = createExpense.isPending || updateExpense.isPending
 
   return (
-    <Dialog open={open} onClose={onClose} title={isEditing ? 'Hariri Gharama' : 'Ongeza Gharama'} size="sm">
+    <Dialog open={open} onClose={onClose} title={isEditing ? t('expenses.form.editTitle') : t('expenses.form.addTitle')} size="sm">
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
-          <Label>Kichwa cha Gharama *</Label>
-          <Input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="mfano: Kodi ya Aprili" />
+          <Label>{t('expenses.form.titleLabel')}</Label>
+          <Input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t('expenses.form.titlePlaceholder')} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Aina *</Label>
+            <Label>{t('expenses.form.category')}</Label>
             <Select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ExpenseCategory })}>
               {EXPENSE_CATEGORIES.map((c) => (
-                <option key={c} value={c}>{EXPENSE_CATEGORY_LABELS[c]}</option>
+                <option key={c} value={c}>{t(`expenses.categories.${c}`)}</option>
               ))}
             </Select>
           </div>
           <div>
-            <Label>Kiasi (TZS) *</Label>
+            <Label>{t('expenses.form.amount')}</Label>
             <Input type="number" min="0.01" step="0.01" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
           </div>
         </div>
         <div>
-          <Label>Tarehe *</Label>
+          <Label>{t('expenses.form.date')}</Label>
           <Input type="date" required value={form.expense_date} onChange={(e) => setForm({ ...form, expense_date: e.target.value })} />
         </div>
         <div>
-          <Label>Maelezo (hiari)</Label>
-          <Textarea rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Maelezo zaidi..." />
+          <Label>{t('expenses.form.notes')}</Label>
+          <Textarea rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder={t('expenses.form.notesPlaceholder')} />
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <Button type="button" variant="outline" onClick={onClose}>Ghairi</Button>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
           <Button type="submit" disabled={isSaving}>
             {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            {isEditing ? 'Hifadhi Mabadiliko' : 'Ongeza Gharama'}
+            {isEditing ? t('expenses.form.saveChanges') : t('expenses.form.addExpense')}
           </Button>
         </div>
       </form>

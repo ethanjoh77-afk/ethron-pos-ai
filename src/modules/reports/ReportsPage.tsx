@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { BarChart3, TrendingUp, Trophy, Boxes } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SalesReportTab } from './components/SalesReportTab'
@@ -8,21 +9,22 @@ import { StockMovementReportTab } from './components/StockMovementReportTab'
 
 type ReportTab = 'sales' | 'profit' | 'products' | 'stock'
 
-const TABS: { id: ReportTab; label: string; icon: typeof BarChart3 }[] = [
-  { id: 'sales', label: 'Mauzo', icon: BarChart3 },
-  { id: 'profit', label: 'Faida', icon: TrendingUp },
-  { id: 'products', label: 'Bidhaa', icon: Trophy },
-  { id: 'stock', label: 'Mzunguko wa Stock', icon: Boxes },
+const TABS: { id: ReportTab; key: string; icon: typeof BarChart3 }[] = [
+  { id: 'sales', key: 'sales', icon: BarChart3 },
+  { id: 'profit', key: 'profit', icon: TrendingUp },
+  { id: 'products', key: 'products', icon: Trophy },
+  { id: 'stock', key: 'stock', icon: Boxes },
 ]
 
 export default function ReportsPage() {
+  const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<ReportTab>('sales')
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-semibold">Ripoti</h1>
-        <p className="text-sm text-muted-foreground">Ripoti za kina za mauzo, faida, bidhaa na stock</p>
+        <h1 className="text-lg font-semibold">{t('reports.title')}</h1>
+        <p className="text-sm text-muted-foreground">{t('reports.subtitle')}</p>
       </div>
 
       <div className="flex flex-wrap gap-2 border-b border-border pb-2">
@@ -40,7 +42,7 @@ export default function ReportsPage() {
               )}
             >
               <Icon className="h-4 w-4" />
-              {tab.label}
+              {t(`reports.tabs.${tab.key}`)}
             </button>
           )
         })}

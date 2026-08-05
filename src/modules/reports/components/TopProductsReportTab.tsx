@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Download, FileSpreadsheet, Trophy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatCurrency } from '@/lib/utils'
@@ -8,20 +9,21 @@ import { DateRangeFilter, getPresetRange } from './DateRangeFilter'
 import { exportToPdf, exportToExcel, exportToCsv } from '../utils/exportUtils'
 import type { DateRange } from '../api/reportsService'
 
-const COLUMNS = [
-  { header: 'Nafasi', key: 'rank' },
-  { header: 'Bidhaa', key: 'name' },
-  { header: 'SKU', key: 'sku' },
-  { header: 'Kiasi Kilichouzwa', key: 'quantitySold' },
-  { header: 'Mapato', key: 'revenue' },
-  { header: 'Faida', key: 'profit' },
-]
-
 export function TopProductsReportTab() {
+  const { t } = useTranslation()
   const business = useAuthStore((s) => s.business)
   const [range, setRange] = useState<DateRange>(() => getPresetRange('month'))
   const [sortDirection, setSortDirection] = useState<'top' | 'bottom'>('top')
   const { data, isLoading } = useProductPerformanceReport(range)
+
+  const COLUMNS = [
+    { header: t('reports.products.columns.rank'), key: 'rank' },
+    { header: t('reports.products.columns.product'), key: 'name' },
+    { header: t('reports.products.columns.sku'), key: 'sku' },
+    { header: t('reports.products.columns.quantitySold'), key: 'quantitySold' },
+    { header: t('reports.products.columns.revenue'), key: 'revenue' },
+    { header: t('reports.products.columns.profit'), key: 'profit' },
+  ]
 
   const allRows = data ?? []
   const rows = sortDirection === 'top' ? allRows.slice(0, 20) : [...allRows].reverse().slice(0, 20)
@@ -43,33 +45,33 @@ export function TopProductsReportTab() {
         <DateRangeFilter range={range} onChange={setRange} />
         <div className="flex gap-2">
           <Button size="sm" variant={sortDirection === 'top' ? 'primary' : 'outline'} onClick={() => setSortDirection('top')}>
-            Bora Zaidi
+            {t('reports.products.top')}
           </Button>
           <Button size="sm" variant={sortDirection === 'bottom' ? 'primary' : 'outline'} onClick={() => setSortDirection('bottom')}>
-            Mbaya Zaidi
+            {t('reports.products.bottom')}
           </Button>
         </div>
       </div>
 
       <div className="flex gap-2">
-        <Button size="sm" variant="outline" disabled={rows.length === 0} onClick={() => exportToPdf('Ripoti ya Bidhaa', business?.name ?? '', COLUMNS, buildExportRows(), 'ripoti-bidhaa')}>
+        <Button size="sm" variant="outline" disabled={rows.length === 0} onClick={() => exportToPdf(t('reports.products.exportTitle'), business?.name ?? '', COLUMNS, buildExportRows(), t('reports.products.exportFilePrefix'))}>
           <Download className="h-3.5 w-3.5" />
-          PDF
+          {t('reports.export.pdf')}
         </Button>
-        <Button size="sm" variant="outline" disabled={rows.length === 0} onClick={() => exportToExcel('Bidhaa', COLUMNS, buildExportRows(), 'ripoti-bidhaa')}>
+        <Button size="sm" variant="outline" disabled={rows.length === 0} onClick={() => exportToExcel(t('reports.tabs.products'), COLUMNS, buildExportRows(), t('reports.products.exportFilePrefix'))}>
           <FileSpreadsheet className="h-3.5 w-3.5" />
-          Excel
+          {t('reports.export.excel')}
         </Button>
-        <Button size="sm" variant="outline" disabled={rows.length === 0} onClick={() => exportToCsv(COLUMNS, buildExportRows(), 'ripoti-bidhaa')}>
-          CSV
+        <Button size="sm" variant="outline" disabled={rows.length === 0} onClick={() => exportToCsv(COLUMNS, buildExportRows(), t('reports.products.exportFilePrefix'))}>
+          {t('reports.export.csv')}
         </Button>
       </div>
 
       <div className="glass-card p-4">
         {isLoading ? (
-          <p className="p-6 text-sm text-muted-foreground text-center">Inapakia...</p>
+          <p className="p-6 text-sm text-muted-foreground text-center">{t('reports.loading')}</p>
         ) : rows.length === 0 ? (
-          <p className="p-6 text-sm text-muted-foreground text-center">Hakuna mauzo kwenye kipindi hiki</p>
+          <p className="p-6 text-sm text-muted-foreground text-center">{t('reports.products.noSales')}</p>
         ) : (
           <div className="space-y-2">
             {rows.map((p, i) => (
@@ -82,11 +84,11 @@ export function TopProductsReportTab() {
                     {i === 0 && sortDirection === 'top' && <Trophy className="h-3.5 w-3.5 text-warning" />}
                     {p.name}
                   </p>
-                  <p className="text-xs text-muted-foreground font-mono">{p.sku} · {p.quantitySold} vipande</p>
+                  <p className="text-xs text-muted-foreground font-mono">{p.sku} · {t('reports.products.unitsSold', { count: p.quantitySold })}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <p className="font-medium">{formatCurrency(p.revenue)}</p>
-                  <p className="text-xs text-success">{formatCurrency(p.profit)} faida</p>
+                  <p className="text-xs text-success">{formatCurrency(p.profit)} {t('reports.products.profitSuffix')}</p>
                 </div>
               </div>
             ))}

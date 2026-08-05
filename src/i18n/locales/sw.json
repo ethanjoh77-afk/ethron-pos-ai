@@ -352,46 +352,206 @@
   },
   "customers": {
     "title": "Wateja",
-    "subtitle": "Simamia wateja wako",
-    "search": "Tafuta mteja...",
+    "subtitle": "{{count}} wateja wamesajiliwa",
     "addCustomer": "Ongeza Mteja",
-    "editCustomer": "Hariri Mteja",
-    "deleteCustomer": "Futa Mteja",
-    "customerName": "Jina la Mteja",
-    "phone": "Namba ya Simu",
-    "email": "Barua Pepe",
-    "address": "Anwani",
-    "totalPurchases": "Jumla ya Manunuzi",
-    "totalSpent": "Jumla ya Fedha Alizotumia",
-    "lastPurchase": "Ununuzi wa Mwisho",
-    "status": "Hali",
+    "searchPlaceholder": "Tafuta kwa jina, simu, au barua pepe...",
+    "loading": "Inapakia...",
+    "noCustomersFound": "Hakuna wateja wanaolingana",
+    "noCustomersHint": "Jaribu kubadilisha utafutaji au ongeza mteja mpya.",
+    "table": {
+      "customer": "Mteja",
+      "contact": "Mawasiliano",
+      "purchases": "Manunuzi",
+      "totalSpent": "Jumla Matumizi",
+      "lastPurchase": "Manunuzi ya Mwisho",
+      "status": "Hali",
+      "actions": "Vitendo"
+    },
     "active": "Hai",
     "inactive": "Sio Hai",
-    "save": "Hifadhi",
-    "update": "Sasisha",
-    "cancel": "Ghairi",
-    "actions": "Vitendo"
+    "historyAria": "Historia",
+    "editAria": "Hariri",
+    "deleteAria": "Futa",
+    "deleteTitle": "Futa Mteja",
+    "deleteConfirm": "Una uhakika unataka kufuta \"{{name}}\"? Mauzo yake ya awali hayatafutwa, yataonekana bila mteja.",
+    "form": {
+      "editTitle": "Hariri Mteja",
+      "addTitle": "Ongeza Mteja",
+      "name": "Jina Kamili *",
+      "namePlaceholder": "Jina la mteja",
+      "phone": "Simu",
+      "phonePlaceholder": "07XXXXXXXX",
+      "email": "Barua Pepe",
+      "emailPlaceholder": "jina@mfano.com",
+      "status": "Hali",
+      "saveChanges": "Hifadhi Mabadiliko",
+      "addCustomer": "Ongeza Mteja"
+    },
+    "history": {
+      "titlePrefix": "Historia ya Manunuzi — {{name}}",
+      "totalSpent": "Jumla ya matumizi: {{amount}}",
+      "loading": "Inapakia...",
+      "noPurchases": "Bado hakuna manunuzi",
+      "noPurchasesHint": "Mteja huyu hajafanya mauzo yoyote bado.",
+      "paymentMethods": {
+        "cash": "Fedha Taslimu",
+        "card": "Kadi",
+        "mobile_money": "Mobile Money",
+        "bank": "Benki",
+        "mixed": "Mchanganyiko"
+      },
+      "status": {
+        "completed": "Imekamilika",
+        "held": "Imesitishwa",
+        "cancelled": "Imeghairiwa",
+        "refunded": "Imerejeshwa"
+      }
+    }
+  },
+  "reports": {
+    "title": "Ripoti",
+    "subtitle": "Ripoti za kina za mauzo, faida, bidhaa na stock",
+    "tabs": {
+      "sales": "Mauzo",
+      "profit": "Faida",
+      "products": "Bidhaa",
+      "stock": "Mzunguko wa Stock"
+    },
+    "dateRange": {
+      "from": "Kuanzia",
+      "to": "Hadi",
+      "today": "Leo",
+      "thisWeek": "Wiki Hii",
+      "thisMonth": "Mwezi Huu",
+      "lastMonth": "Mwezi Jana"
+    },
+    "groupBy": {
+      "day": "Kwa Siku",
+      "week": "Kwa Wiki",
+      "month": "Kwa Mwezi"
+    },
+    "loading": "Inapakia...",
+    "noDataInRange": "Hakuna data kwenye kipindi hiki",
+    "export": {
+      "pdf": "PDF",
+      "excel": "Excel",
+      "csv": "CSV"
+    },
+    "sales": {
+      "exportTitle": "Ripoti ya Mauzo",
+      "exportFilePrefix": "ripoti-mauzo",
+      "noSales": "Hakuna mauzo kwenye kipindi hiki",
+      "columns": {
+        "period": "Kipindi",
+        "transactions": "Miamala",
+        "subtotal": "Jumla Ndogo",
+        "discount": "Punguzo",
+        "tax": "Kodi",
+        "total": "Jumla"
+      },
+      "total": "Jumla"
+    },
+    "profit": {
+      "exportTitle": "Ripoti ya Faida",
+      "exportFilePrefix": "ripoti-faida",
+      "noSales": "Hakuna mauzo kwenye kipindi hiki",
+      "infoBanner": "Gharama inakokotolewa kwa bei ya SASA ya ununuzi ya kila bidhaa, si bei halisi iliyokuwepo siku ya mauzo. Ukibadilisha bei ya ununuzi, ripoti za nyuma zitabadilika pia zinapoangaliwa upya.",
+      "columns": {
+        "period": "Kipindi",
+        "revenue": "Mapato",
+        "cost": "Gharama",
+        "profit": "Faida",
+        "marginPct": "Faida %"
+      },
+      "total": "Jumla"
+    },
+    "products": {
+      "exportTitle": "Ripoti ya Bidhaa",
+      "exportFilePrefix": "ripoti-bidhaa",
+      "noSales": "Hakuna mauzo kwenye kipindi hiki",
+      "top": "Bora Zaidi",
+      "bottom": "Mbaya Zaidi",
+      "unitsSold": "{{count}} vipande",
+      "profitSuffix": "faida",
+      "columns": {
+        "rank": "Nafasi",
+        "product": "Bidhaa",
+        "sku": "SKU",
+        "quantitySold": "Kiasi Kilichouzwa",
+        "revenue": "Mapato",
+        "profit": "Faida"
+      }
+    },
+    "stock": {
+      "exportTitle": "Mzunguko wa Stock",
+      "exportFilePrefix": "ripoti-stock",
+      "noMovements": "Hakuna mzunguko wa stock kwenye kipindi hiki",
+      "allTypes": "Aina Zote",
+      "movementTypes": {
+        "opening": "Ufunguzi",
+        "stock_in": "Ununuzi/Ongezeko",
+        "stock_out": "Upungufu",
+        "adjustment": "Marekebisho",
+        "sale": "Mauzo",
+        "return": "Marejesho",
+        "transfer": "Uhamisho"
+      },
+      "columns": {
+        "date": "Tarehe",
+        "product": "Bidhaa",
+        "sku": "SKU",
+        "type": "Aina",
+        "quantity": "Kiasi",
+        "beforeAfter": "Kabla → Baada",
+        "reference": "Rejeleo"
+      },
+      "stockBefore": "Stock Kabla",
+      "stockAfter": "Stock Baada"
+    }
   },
   "expenses": {
     "title": "Matumizi",
-    "subtitle": "Fuatilia matumizi ya biashara",
-    "addExpense": "Ongeza Matumizi",
-    "editExpense": "Hariri Matumizi",
-    "deleteExpense": "Futa Matumizi",
-    "search": "Tafuta matumizi...",
-    "expenseName": "Jina la Matumizi",
-    "category": "Kategoria",
-    "amount": "Kiasi",
-    "date": "Tarehe",
-    "description": "Maelezo",
-    "paymentMethod": "Njia ya Malipo",
-    "recordedBy": "Aliyeingiza",
-    "totalExpenses": "Jumla ya Matumizi",
-    "todayExpenses": "Matumizi ya Leo",
-    "monthlyExpenses": "Matumizi ya Mwezi",
-    "save": "Hifadhi",
-    "update": "Sasisha",
-    "cancel": "Ghairi",
-    "actions": "Vitendo"
+    "subtitle": "Jumla ya gharama: {{amount}}",
+    "addExpense": "Ongeza Gharama",
+    "allCategories": "Aina Zote",
+    "loading": "Inapakia...",
+    "noExpensesInRange": "Hakuna gharama kwenye kipindi hiki",
+    "noExpensesHint": "Jaribu kubadilisha kipindi/aina, au ongeza gharama mpya.",
+    "table": {
+      "date": "Tarehe",
+      "title": "Kichwa",
+      "category": "Aina",
+      "amount": "Kiasi",
+      "actions": "Vitendo"
+    },
+    "total": "Jumla",
+    "editAria": "Hariri",
+    "deleteAria": "Futa",
+    "deleteTitle": "Futa Gharama",
+    "deleteConfirm": "Una uhakika unataka kufuta \"{{title}}\"?",
+    "form": {
+      "editTitle": "Hariri Gharama",
+      "addTitle": "Ongeza Gharama",
+      "titleLabel": "Kichwa cha Gharama *",
+      "titlePlaceholder": "mfano: Kodi ya Aprili",
+      "category": "Aina *",
+      "amount": "Kiasi (TZS) *",
+      "date": "Tarehe *",
+      "notes": "Maelezo (hiari)",
+      "notesPlaceholder": "Maelezo zaidi...",
+      "saveChanges": "Hifadhi Mabadiliko",
+      "addExpense": "Ongeza Gharama"
+    },
+    "categories": {
+      "rent": "Kodi ya Jengo",
+      "utilities": "Umeme/Maji",
+      "salaries": "Mishahara",
+      "transport": "Usafiri",
+      "supplies": "Vifaa",
+      "maintenance": "Matengenezo",
+      "marketing": "Matangazo",
+      "taxes": "Kodi ya Serikali",
+      "other": "Mengineyo"
+    }
   }
 }

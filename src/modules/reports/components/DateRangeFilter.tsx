@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Input, Label } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import type { DateRange } from '../api/reportsService'
@@ -36,21 +37,22 @@ interface DateRangeFilterProps {
 }
 
 export function DateRangeFilter({ range, onChange }: DateRangeFilterProps) {
+  const { t } = useTranslation()
   return (
     <div className="glass-card p-4 flex flex-wrap items-end gap-3">
       <div>
-        <Label>Kuanzia</Label>
+        <Label>{t('reports.dateRange.from')}</Label>
         <Input type="date" value={range.from} max={range.to} onChange={(e) => onChange({ ...range, from: e.target.value })} />
       </div>
       <div>
-        <Label>Hadi</Label>
+        <Label>{t('reports.dateRange.to')}</Label>
         <Input type="date" value={range.to} min={range.from} onChange={(e) => onChange({ ...range, to: e.target.value })} />
       </div>
       <div className="flex gap-2 flex-wrap">
-        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('today'))}>Leo</Button>
-        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('week'))}>Wiki Hii</Button>
-        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('month'))}>Mwezi Huu</Button>
-        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('last_month'))}>Mwezi Jana</Button>
+        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('today'))}>{t('reports.dateRange.today')}</Button>
+        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('week'))}>{t('reports.dateRange.thisWeek')}</Button>
+        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('month'))}>{t('reports.dateRange.thisMonth')}</Button>
+        <Button size="sm" variant="outline" onClick={() => onChange(getPresetRange('last_month'))}>{t('reports.dateRange.lastMonth')}</Button>
       </div>
     </div>
   )

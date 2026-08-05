@@ -1,17 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { Receipt } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
 import { formatCurrency, formatDateTime } from '@/lib/utils'
 import { useCustomerPurchaseHistory } from '../hooks/useCustomers'
 import type { Customer } from '@/types/database'
-
-const PAYMENT_LABELS: Record<string, string> = {
-  cash: 'Fedha Taslimu',
-  card: 'Kadi',
-  mobile_money: 'Mobile Money',
-  bank: 'Benki',
-  mixed: 'Mchanganyiko',
-}
 
 const STATUS_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'muted'> = {
   completed: 'success',
@@ -20,19 +13,13 @@ const STATUS_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'muted'> =
   refunded: 'danger',
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  completed: 'Imekamilika',
-  held: 'Imesitishwa',
-  cancelled: 'Imeghairiwa',
-  refunded: 'Imerejeshwa',
-}
-
 interface CustomerHistoryDialogProps {
   customer: Customer | null
   onClose: () => void
 }
 
 export function CustomerHistoryDialog({ customer, onClose }: CustomerHistoryDialogProps) {
+  const { t } = useTranslation()
   const { data: sales = [], isLoading } = useCustomerPurchaseHistory(customer?.id ?? null)
 
   const totalSpent = sales.filter((s) => s.status === 'completed').reduce((sum, s) => sum + s.total_amount, 0)
@@ -41,17 +28,17 @@ export function CustomerHistoryDialog({ customer, onClose }: CustomerHistoryDial
     <Dialog
       open={!!customer}
       onClose={onClose}
-      title={`Historia ya Manunuzi — ${customer?.name ?? ''}`}
-      description={`Jumla ya matumizi: ${formatCurrency(totalSpent)}`}
+      title={t('customers.history.titlePrefix', { name: customer?.name ?? '' })}
+      description={t('customers.history.totalSpent', { amount: formatCurrency(totalSpent) })}
       size="lg"
     >
       {isLoading ? (
-        <p className="py-10 text-sm text-muted-foreground text-center">Inapakia...</p>
+        <p className="py-10 text-sm text-muted-foreground text-center">{t('customers.history.loading')}</p>
       ) : sales.length === 0 ? (
         <div className="py-10 flex flex-col items-center text-center">
           <Receipt className="h-8 w-8 text-muted-foreground mb-2" />
-          <p className="text-sm font-medium">Bado hakuna manunuzi</p>
-          <p className="text-xs text-muted-foreground mt-1">Mteja huyu hajafanya mauzo yoyote bado.</p>
+          <p className="text-sm font-medium">{t('customers.history.noPurchases')}</p>
+          <p className="text-xs text-muted-foreground mt-1">{t('customers.history.noPurchasesHint')}</p>
         </div>
       ) : (
         <div className="space-y-2 max-h-[60vh] overflow-y-auto">
@@ -64,7 +51,7 @@ export function CustomerHistoryDialog({ customer, onClose }: CustomerHistoryDial
                 </div>
                 <div className="text-right">
                   <p className="font-semibold">{formatCurrency(s.total_amount)}</p>
-                  <Badge variant={STATUS_BADGE[s.status] ?? 'muted'}>{STATUS_LABELS[s.status] ?? s.status}</Badge>
+                  <Badge variant={STATUS_BADGE[s.status] ?? 'muted'}>{t(`customers.history.status.${s.status}`, s.status)}</Badge>
                 </div>
               </div>
               <div className="mt-2 pt-2 border-t border-border/50 space-y-1">
@@ -75,7 +62,7 @@ export function CustomerHistoryDialog({ customer, onClose }: CustomerHistoryDial
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground mt-2">{PAYMENT_LABELS[s.payment_method] ?? s.payment_method}</p>
+              <p className="text-xs text-muted-foreground mt-2">{t(`customers.history.paymentMethods.${s.payment_method}`, s.payment_method)}</p>
             </div>
           ))}
         </div>

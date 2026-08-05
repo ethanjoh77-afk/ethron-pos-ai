@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, Search, Pencil, Trash2, Users, History } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,6 +13,7 @@ import type { Customer } from '@/types/database'
 import type { CustomerWithStats } from './api/customersService'
 
 export default function CustomersPage() {
+  const { t } = useTranslation()
   const { data: customers = [], isLoading } = useCustomers()
   const deleteCustomer = useDeleteCustomer()
 
@@ -42,12 +44,12 @@ export default function CustomersPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-lg font-semibold">Wateja</h1>
-          <p className="text-sm text-muted-foreground">{customers.length} wateja wamesajiliwa</p>
+          <h1 className="text-lg font-semibold">{t('customers.title')}</h1>
+          <p className="text-sm text-muted-foreground">{t('customers.subtitle', { count: customers.length })}</p>
         </div>
         <Button onClick={openCreateForm}>
           <Plus className="h-4 w-4" />
-          Ongeza Mteja
+          {t('customers.addCustomer')}
         </Button>
       </div>
 
@@ -56,32 +58,32 @@ export default function CustomersPage() {
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Tafuta kwa jina, simu, au barua pepe..."
+          placeholder={t('customers.searchPlaceholder')}
           className="pl-10"
         />
       </div>
 
       <div className="glass-card overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-sm text-muted-foreground">Inapakia...</div>
+          <div className="py-16 text-center text-sm text-muted-foreground">{t('customers.loading')}</div>
         ) : filtered.length === 0 ? (
           <div className="py-16 flex flex-col items-center text-center px-6">
             <Users className="h-8 w-8 text-muted-foreground mb-2" />
-            <p className="text-sm font-medium">Hakuna wateja wanaolingana</p>
-            <p className="text-xs text-muted-foreground mt-1">Jaribu kubadilisha utafutaji au ongeza mteja mpya.</p>
+            <p className="text-sm font-medium">{t('customers.noCustomersFound')}</p>
+            <p className="text-xs text-muted-foreground mt-1">{t('customers.noCustomersHint')}</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Mteja</th>
-                  <th className="px-4 py-3 font-medium">Mawasiliano</th>
-                  <th className="px-4 py-3 font-medium text-right">Manunuzi</th>
-                  <th className="px-4 py-3 font-medium text-right">Jumla Matumizi</th>
-                  <th className="px-4 py-3 font-medium">Manunuzi ya Mwisho</th>
-                  <th className="px-4 py-3 font-medium">Hali</th>
-                  <th className="px-4 py-3 font-medium text-right">Vitendo</th>
+                  <th className="px-4 py-3 font-medium">{t('customers.table.customer')}</th>
+                  <th className="px-4 py-3 font-medium">{t('customers.table.contact')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('customers.table.purchases')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('customers.table.totalSpent')}</th>
+                  <th className="px-4 py-3 font-medium">{t('customers.table.lastPurchase')}</th>
+                  <th className="px-4 py-3 font-medium">{t('customers.table.status')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('customers.table.actions')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -99,21 +101,21 @@ export default function CustomersPage() {
                       {c.lastPurchaseAt ? formatDateTime(c.lastPurchaseAt) : '—'}
                     </td>
                     <td className="px-4 py-3">
-                      {c.is_active ? <Badge variant="success">Hai</Badge> : <Badge variant="muted">Sio Hai</Badge>}
+                      {c.is_active ? <Badge variant="success">{t('customers.active')}</Badge> : <Badge variant="muted">{t('customers.inactive')}</Badge>}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <Button variant="ghost" size="icon" onClick={() => setHistoryCustomer(c)} aria-label="Historia">
+                        <Button variant="ghost" size="icon" onClick={() => setHistoryCustomer(c)} aria-label={t('customers.historyAria')}>
                           <History className="h-3.5 w-3.5" />
                         </Button>
-                        <Button variant="ghost" size="icon" onClick={() => openEditForm(c)} aria-label="Hariri">
+                        <Button variant="ghost" size="icon" onClick={() => openEditForm(c)} aria-label={t('customers.editAria')}>
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
                           onClick={() => setDeletingCustomer(c)}
-                          aria-label="Futa"
+                          aria-label={t('customers.deleteAria')}
                           className="hover:text-danger"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -141,9 +143,9 @@ export default function CustomersPage() {
             setDeletingCustomer(null)
           }
         }}
-        title="Futa Mteja"
-        description={`Una uhakika unataka kufuta "${deletingCustomer?.name}"? Mauzo yake ya awali hayatafutwa, yataonekana bila mteja.`}
-        confirmLabel="Futa"
+        title={t('customers.deleteTitle')}
+        description={t('customers.deleteConfirm', { name: deletingCustomer?.name })}
+        confirmLabel={t('common.delete')}
         isLoading={deleteCustomer.isPending}
       />
     </div>
