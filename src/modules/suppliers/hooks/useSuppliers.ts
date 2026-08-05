@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { suppliersService, type SupplierInput } from '../api/suppliersService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useSuppliers() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -19,7 +20,7 @@ export function useCreateSupplier() {
     mutationFn: (input: SupplierInput) => suppliersService.create(businessId!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers', businessId] })
-      toast('Msambazaji ameongezwa')
+      toast(i18n.t('suppliers.toastAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -32,7 +33,7 @@ export function useUpdateSupplier() {
     mutationFn: ({ id, input }: { id: string; input: Partial<SupplierInput> }) => suppliersService.update(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers', businessId] })
-      toast('Taarifa za msambazaji zimesasishwa')
+      toast(i18n.t('suppliers.toastUpdated'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -45,7 +46,7 @@ export function useDeleteSupplier() {
     mutationFn: (id: string) => suppliersService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers', businessId] })
-      toast('Msambazaji amefutwa')
+      toast(i18n.t('suppliers.toastDeleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

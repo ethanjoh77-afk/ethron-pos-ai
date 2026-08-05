@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { expensesService, type ExpenseInput } from '../api/expensesService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 import type { DateRange } from '@/modules/reports/api/reportsService'
 
 export function useExpenses(range: DateRange) {
@@ -20,7 +21,7 @@ export function useCreateExpense() {
     mutationFn: (input: ExpenseInput) => expensesService.create(businessId!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['expenses', businessId] })
-      toast('Tumeongeza gharama')
+      toast(i18n.t('expenses.toastAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -33,7 +34,7 @@ export function useUpdateExpense() {
     mutationFn: ({ id, input }: { id: string; input: Partial<ExpenseInput> }) => expensesService.update(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['expenses', businessId] })
-      toast('Gharama imesasishwa')
+      toast(i18n.t('expenses.toastUpdated'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -46,7 +47,7 @@ export function useDeleteExpense() {
     mutationFn: (id: string) => expensesService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['expenses', businessId] })
-      toast('Gharama imefutwa')
+      toast(i18n.t('expenses.toastDeleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

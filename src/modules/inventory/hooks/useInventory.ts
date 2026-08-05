@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { inventoryService, type StockMovementInput } from '../api/inventoryService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useStockMovements(productId?: string) {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -23,7 +24,7 @@ export function useRecordStockMovement() {
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Stock imesasishwa')
+      toast(i18n.t('inventory.toastUpdated'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

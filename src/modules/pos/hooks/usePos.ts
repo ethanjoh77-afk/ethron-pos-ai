@@ -4,6 +4,7 @@ import { customersService, salesService } from '../api/posService'
 import { useCartStore, type CartLine } from '../store/cartStore'
 import type { PaymentMethod, SaleStatus } from '@/types/database'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useCustomers() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -24,7 +25,7 @@ export function useCreateCustomer() {
       customersService.create(businessId!, name, phone),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['customers', businessId] })
-      toast('Mteja ameongezwa')
+      toast(i18n.t('pos.toastCustomerAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -48,7 +49,7 @@ export function useCompleteSale() {
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['held_sales', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast(sale.status === 'held' ? 'Mauzo yamesimamishwa (Hold)' : 'Mauzo yamekamilika')
+      toast(sale.status === 'held' ? i18n.t('pos.toastSaleHeld') : i18n.t('pos.toastSaleCompleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -75,7 +76,7 @@ export function useCompleteHeldSale() {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['held_sales', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Mauzo yamekamilika')
+      toast(i18n.t('pos.toastSaleCompleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -89,7 +90,7 @@ export function useCancelHeldSale() {
     mutationFn: (saleId: string) => salesService.cancelHeldSale(saleId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['held_sales', businessId] })
-      toast('Mauzo yaliyosimamishwa yamefutwa')
+      toast(i18n.t('pos.toastHeldSaleCancelled'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

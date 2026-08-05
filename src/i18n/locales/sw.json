@@ -133,7 +133,11 @@
     "taxVat": "Kodi (VAT)",
     "thankYou": "Asante kwa ununuzi wako!",
     "print": "Chapisha",
-    "newSale": "Mauzo Mapya"
+    "newSale": "Mauzo Mapya",
+    "toastCustomerAdded": "Mteja ameongezwa",
+    "toastSaleHeld": "Mauzo yamesimamishwa (Hold)",
+    "toastSaleCompleted": "Mauzo yamekamilika",
+    "toastHeldSaleCancelled": "Mauzo yaliyosimamishwa yamefutwa"
   },
   "inventory": {
     "title": "Hifadhi ya Bidhaa",
@@ -176,7 +180,8 @@
       "reasonPlaceholder": "mfano: Manunuzi mapya, bidhaa zilizoharibika, hesabu ya mwaka...",
       "reference": "Kumbukumbu/Reference (hiari)",
       "referencePlaceholder": "Namba ya invoice/PO"
-    }
+    },
+    "toastUpdated": "Stock imesasishwa"
   },
   "products": {
     "title": "Bidhaa",
@@ -252,7 +257,11 @@
       "hint": "JPG, PNG, au WEBP — chini ya {{size}}MB",
       "remove": "Ondoa picha",
       "alt": "Bidhaa"
-    }
+    },
+    "toastCategoryAdded": "Kategoria imeongezwa",
+    "toastProductAdded": "Bidhaa imeongezwa",
+    "toastProductUpdated": "Bidhaa imesasishwa",
+    "toastProductDeleted": "Bidhaa imefutwa"
   },
   "purchases": {
     "title": "Manunuzi",
@@ -299,7 +308,8 @@
       "supplierUnknown": "Msambazaji hajabainishwa",
       "infoBanner": "Gharama hapa chini zinatumia bei ya SASA ya ununuzi ya kila bidhaa, si bei iliyokuwepo siku ya manunuzi haya.",
       "totalUnits": "Jumla ({{count}} vipande)"
-    }
+    },
+    "toastRecorded": "Manunuzi yamerekodiwa na stock imesasishwa"
   },
   "suppliers": {
     "title": "Wasambazaji",
@@ -348,7 +358,10 @@
       "outOfStock": "Imeisha",
       "remaining": "{{count}} zimebaki",
       "available": "{{count}} zipo"
-    }
+    },
+    "toastAdded": "Msambazaji ameongezwa",
+    "toastUpdated": "Taarifa za msambazaji zimesasishwa",
+    "toastDeleted": "Msambazaji amefutwa"
   },
   "customers": {
     "title": "Wateja",
@@ -406,7 +419,10 @@
         "cancelled": "Imeghairiwa",
         "refunded": "Imerejeshwa"
       }
-    }
+    },
+    "toastAdded": "Mteja ameongezwa",
+    "toastUpdated": "Taarifa za mteja zimesasishwa",
+    "toastDeleted": "Mteja amefutwa"
   },
   "reports": {
     "title": "Ripoti",
@@ -552,7 +568,10 @@
       "marketing": "Matangazo",
       "taxes": "Kodi ya Serikali",
       "other": "Mengineyo"
-    }
+    },
+    "toastAdded": "Tumeongeza gharama",
+    "toastUpdated": "Gharama imesasishwa",
+    "toastDeleted": "Gharama imefutwa"
   },
   "barcode": {
     "title": "Kituo cha Barcode",
@@ -568,7 +587,8 @@
     "generate": "Zalisha",
     "printModeTitle": "Chapisha Lebo ({{count}})",
     "back": "Rudi",
-    "toastGenerated": "Barcode zimetengenezwa kwa bidhaa {{count}}"
+    "toastGenerated": "Barcode zimetengenezwa kwa bidhaa {{count}}",
+    "print": "Chapisha"
   },
   "settings": {
     "subtitle": "Mipangilio ya biashara, kodi, na timu",
@@ -591,7 +611,18 @@
     "interfaceLanguage": "Lugha ya Kiolesura Chako",
     "interfaceLanguageHint": "Hii inabadilisha lugha unayoiona wewe pekee (sio timu nzima)",
     "team": "Timu",
+    "teamCount": "Timu ({{count}})",
     "addEmployee": "Ongeza Mfanyakazi",
+    "currencyOptions": {
+      "TZS": "TZS - Shilingi ya Tanzania",
+      "KES": "KES - Shilingi ya Kenya",
+      "UGX": "UGX - Shilingi ya Uganda",
+      "USD": "USD - Dola ya Marekani"
+    },
+    "languageOptions": {
+      "sw": "Kiswahili",
+      "en": "English"
+    },
     "toastSaved": "Mipangilio imehifadhiwa",
     "employeeForm": {
       "title": "Ongeza Mfanyakazi",
@@ -641,5 +672,19 @@
       "quality_issue": "Suala la Ubora",
       "other": "Nyingine"
     }
+  },
+  "aiAssistant": {
+    "pageTitle": "Msaidizi wa Biashara",
+    "pageSubtitle": "Uliza kuhusu mauzo, faida, stock, na wateja — kwa Kiswahili",
+    "tryAsking": "Jaribu kuuliza:",
+    "suggestions": {
+      "todaySales": "Mauzo ya leo ni kiasi gani?",
+      "topProducts": "Ni bidhaa gani zinazouzwa zaidi mwezi huu?",
+      "lowStock": "Kuna bidhaa gani stock inapungua?",
+      "weekProfit": "Faida ya wiki hii ni kiasi gani?"
+    },
+    "analyzing": "Inachambua data...",
+    "inputPlaceholder": "Andika swali lako...",
+    "genericError": "Kuna hitilafu imetokea"
   }
 }

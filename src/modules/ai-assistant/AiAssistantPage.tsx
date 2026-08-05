@@ -1,21 +1,23 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Sparkles, Send, Loader2, Bot, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { useAiAssistant } from './hooks/useAiAssistant'
 
-const SUGGESTIONS = [
-  'Mauzo ya leo ni kiasi gani?',
-  'Ni bidhaa gani zinazouzwa zaidi mwezi huu?',
-  'Kuna bidhaa gani stock inapungua?',
-  'Faida ya wiki hii ni kiasi gani?',
-]
-
 export default function AiAssistantPage() {
+  const { t } = useTranslation()
   const { messages, isLoading, sendMessage } = useAiAssistant()
   const [input, setInput] = useState('')
   const bottomRef = useRef<HTMLDivElement>(null)
+
+  const suggestions = [
+    t('aiAssistant.suggestions.todaySales'),
+    t('aiAssistant.suggestions.topProducts'),
+    t('aiAssistant.suggestions.lowStock'),
+    t('aiAssistant.suggestions.weekProfit'),
+  ]
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -31,17 +33,17 @@ export default function AiAssistantPage() {
       <div>
         <h1 className="text-lg font-semibold flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
-          Msaidizi wa Biashara
+          {t('aiAssistant.pageTitle')}
         </h1>
-        <p className="text-sm text-muted-foreground">Uliza kuhusu mauzo, faida, stock, na wateja — kwa Kiswahili</p>
+        <p className="text-sm text-muted-foreground">{t('aiAssistant.pageSubtitle')}</p>
       </div>
 
       <div className="flex-1 overflow-y-auto py-4 space-y-3">
         {messages.length === 0 && (
           <div className="glass-card p-4 space-y-2">
-            <p className="text-sm text-muted-foreground">Jaribu kuuliza:</p>
+            <p className="text-sm text-muted-foreground">{t('aiAssistant.tryAsking')}</p>
             <div className="flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
+              {suggestions.map((s) => (
                 <button
                   key={s}
                   onClick={() => sendMessage(s)}
@@ -84,7 +86,7 @@ export default function AiAssistantPage() {
             </div>
             <div className="glass-card px-3.5 py-2.5 text-sm text-muted-foreground flex items-center gap-2">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Inachambua data...
+              {t('aiAssistant.analyzing')}
             </div>
           </div>
         )}
@@ -92,7 +94,12 @@ export default function AiAssistantPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="flex gap-2 pt-2 border-t border-border">
-        <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Andika swali lako..." disabled={isLoading} />
+        <Input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder={t('aiAssistant.inputPlaceholder')}
+          disabled={isLoading}
+        />
         <Button type="submit" disabled={isLoading || !input.trim()}>
           <Send className="h-4 w-4" />
         </Button>

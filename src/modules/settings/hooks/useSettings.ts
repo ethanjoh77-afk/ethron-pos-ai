@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { settingsService, type BusinessUpdateInput, type CreateEmployeeInput } from '../api/settingsService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useTeamMembers() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -23,7 +24,7 @@ export function useUpdateBusiness() {
     onSuccess: async () => {
       await refreshProfile()
       queryClient.invalidateQueries({ queryKey: ['team_members', businessId] })
-      toast('Mipangilio imehifadhiwa')
+      toast(i18n.t('settings.toastSaved'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -37,7 +38,7 @@ export function useCreateEmployee() {
     mutationFn: (input: CreateEmployeeInput) => settingsService.createEmployee(input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['team_members', businessId] })
-      toast('Mfanyakazi ameongezwa')
+      toast(i18n.t('settings.toastEmployeeAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

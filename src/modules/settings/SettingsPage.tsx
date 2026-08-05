@@ -73,54 +73,54 @@ export default function SettingsPage() {
     <div className="space-y-4 max-w-3xl">
       <div>
         <h1 className="text-lg font-semibold">{t('nav.settings')}</h1>
-        <p className="text-sm text-muted-foreground">Mipangilio ya biashara, kodi, na timu</p>
+        <p className="text-sm text-muted-foreground">{t('settings.subtitle')}</p>
       </div>
 
       {/* Business info */}
       <form onSubmit={handleSubmit} className="glass-card p-5 space-y-4">
         <h2 className="text-sm font-semibold flex items-center gap-2">
           <Building2 className="h-4 w-4" />
-          Taarifa za Biashara
+          {t('settings.businessInfo')}
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <Label>Jina la Biashara *</Label>
+            <Label>{t('settings.businessName')} *</Label>
             <Input value={form.name} onChange={(e) => update('name', e.target.value)} disabled={!canEdit} required />
           </div>
 
           <div>
-            <Label>TIN / VRN</Label>
+            <Label>{t('settings.tinVrn')}</Label>
             <Input value={form.tin_vrn} onChange={(e) => update('tin_vrn', e.target.value)} disabled={!canEdit} />
           </div>
 
           <div>
-            <Label>Simu</Label>
+            <Label>{t('settings.phone')}</Label>
             <Input value={form.phone} onChange={(e) => update('phone', e.target.value)} disabled={!canEdit} />
           </div>
 
           <div>
-            <Label>Barua Pepe</Label>
+            <Label>{t('settings.email')}</Label>
             <Input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} disabled={!canEdit} />
           </div>
 
           <div>
-            <Label>Sarafu</Label>
+            <Label>{t('settings.currency')}</Label>
             <Select value={form.currency} onChange={(e) => update('currency', e.target.value)} disabled={!canEdit}>
-              <option value="TZS">TZS - Shilingi ya Tanzania</option>
-              <option value="KES">KES - Shilingi ya Kenya</option>
-              <option value="UGX">UGX - Shilingi ya Uganda</option>
-              <option value="USD">USD - Dola ya Marekani</option>
+              <option value="TZS">{t('settings.currencyOptions.TZS')}</option>
+              <option value="KES">{t('settings.currencyOptions.KES')}</option>
+              <option value="UGX">{t('settings.currencyOptions.UGX')}</option>
+              <option value="USD">{t('settings.currencyOptions.USD')}</option>
             </Select>
           </div>
 
           <div className="sm:col-span-2">
-            <Label>Anwani</Label>
+            <Label>{t('settings.address')}</Label>
             <Textarea rows={2} value={form.address} onChange={(e) => update('address', e.target.value)} disabled={!canEdit} />
           </div>
 
           <div>
-            <Label>Kiwango cha Kodi (VAT %)</Label>
+            <Label>{t('settings.taxRate')}</Label>
             <Input
               type="number"
               step="0.01"
@@ -130,18 +130,18 @@ export default function SettingsPage() {
               onChange={(e) => update('tax_rate', e.target.value)}
               disabled={!canEdit}
             />
-            <p className="text-xs text-muted-foreground mt-1">Hii inatumika moja kwa moja kwenye POS na risiti.</p>
+            <p className="text-xs text-muted-foreground mt-1">{t('settings.taxRateHint')}</p>
           </div>
 
           <div>
-            <Label>Lugha Chaguo-Msingi ya Biashara</Label>
+            <Label>{t('settings.defaultLanguage')}</Label>
             <Select
               value={form.default_language}
               onChange={(e) => update('default_language', e.target.value as 'sw' | 'en')}
               disabled={!canEdit}
             >
-              <option value="sw">Kiswahili</option>
-              <option value="en">English</option>
+              <option value="sw">{t('settings.languageOptions.sw')}</option>
+              <option value="en">{t('settings.languageOptions.en')}</option>
             </Select>
           </div>
         </div>
@@ -150,12 +150,12 @@ export default function SettingsPage() {
           <div className="flex justify-end pt-2 border-t border-border">
             <Button type="submit" disabled={updateBusiness.isPending}>
               {updateBusiness.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-              Hifadhi Mabadiliko
+              {t('settings.saveChanges')}
             </Button>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground pt-2 border-t border-border">
-            Ni Owner au Admin pekee wanaoweza kuhariri taarifa za biashara.
+            {t('settings.editPermission')}
           </p>
         )}
       </form>
@@ -164,25 +164,25 @@ export default function SettingsPage() {
       <div className="glass-card p-5 space-y-4">
         <h2 className="text-sm font-semibold flex items-center gap-2">
           <Sun className="h-4 w-4" />
-          Muonekano
+          {t('settings.appearance')}
         </h2>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium">Dark / Light Mode</p>
-            <p className="text-xs text-muted-foreground">Badilisha muonekano wa mfumo kwa kifaa hiki</p>
+            <p className="text-sm font-medium">{t('settings.darkLightMode')}</p>
+            <p className="text-xs text-muted-foreground">{t('settings.darkLightHint')}</p>
           </div>
           <Button variant="outline" size="sm" onClick={toggleDarkMode}>
             <Moon className="h-3.5 w-3.5" />
-            Badilisha
+            {t('settings.toggle')}
           </Button>
         </div>
         <div className="flex items-center justify-between border-t border-border pt-4">
           <div>
             <p className="text-sm font-medium flex items-center gap-1.5">
               <Globe className="h-3.5 w-3.5" />
-              Lugha ya Kiolesura Chako
+              {t('settings.interfaceLanguage')}
             </p>
-            <p className="text-xs text-muted-foreground">Hii inabadilisha lugha unayoiona wewe pekee (sio timu nzima)</p>
+            <p className="text-xs text-muted-foreground">{t('settings.interfaceLanguageHint')}</p>
           </div>
           <div className="flex gap-1.5">
             <Button
@@ -190,14 +190,14 @@ export default function SettingsPage() {
               variant={i18n.language === 'sw' ? 'primary' : 'outline'}
               onClick={() => i18n.changeLanguage('sw')}
             >
-              Kiswahili
+              {t('settings.languageOptions.sw')}
             </Button>
             <Button
               size="sm"
               variant={i18n.language === 'en' ? 'primary' : 'outline'}
               onClick={() => i18n.changeLanguage('en')}
             >
-              English
+              {t('settings.languageOptions.en')}
             </Button>
           </div>
         </div>
@@ -208,12 +208,12 @@ export default function SettingsPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold flex items-center gap-2">
             <Users className="h-4 w-4" />
-            Timu ({team.length})
+            {t('settings.teamCount', { count: team.length })}
           </h2>
           {canManageTeam && (
             <Button size="sm" onClick={() => setEmployeeDialogOpen(true)}>
               <UserPlus className="h-3.5 w-3.5" />
-              Ongeza Mfanyakazi
+              {t('settings.addEmployee')}
             </Button>
           )}
         </div>

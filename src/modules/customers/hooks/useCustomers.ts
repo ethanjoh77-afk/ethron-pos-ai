@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { customersService, type CustomerInput } from '../api/customersService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useCustomers() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -19,7 +20,7 @@ export function useCreateCustomer() {
     mutationFn: (input: CustomerInput) => customersService.create(businessId!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['customers', businessId] })
-      toast('Mteja ameongezwa')
+      toast(i18n.t('customers.toastAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -32,7 +33,7 @@ export function useUpdateCustomer() {
     mutationFn: ({ id, input }: { id: string; input: Partial<CustomerInput> }) => customersService.update(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['customers', businessId] })
-      toast('Taarifa za mteja zimesasishwa')
+      toast(i18n.t('customers.toastUpdated'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -45,7 +46,7 @@ export function useDeleteCustomer() {
     mutationFn: (id: string) => customersService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['customers', businessId] })
-      toast('Mteja amefutwa')
+      toast(i18n.t('customers.toastDeleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

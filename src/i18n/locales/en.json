@@ -133,7 +133,11 @@
     "taxVat": "Tax (VAT)",
     "thankYou": "Thank you for your purchase!",
     "print": "Print",
-    "newSale": "New Sale"
+    "newSale": "New Sale",
+    "toastCustomerAdded": "Customer added",
+    "toastSaleHeld": "Sale held",
+    "toastSaleCompleted": "Sale completed",
+    "toastHeldSaleCancelled": "Held sale cancelled"
   },
   "inventory": {
     "title": "Inventory",
@@ -176,7 +180,8 @@
       "reasonPlaceholder": "e.g. New purchase, damaged goods, annual count...",
       "reference": "Reference (optional)",
       "referencePlaceholder": "Invoice/PO number"
-    }
+    },
+    "toastUpdated": "Stock updated"
   },
   "products": {
     "title": "Products",
@@ -252,7 +257,11 @@
       "hint": "JPG, PNG, or WEBP — under {{size}}MB",
       "remove": "Remove image",
       "alt": "Product"
-    }
+    },
+    "toastCategoryAdded": "Category added",
+    "toastProductAdded": "Product added",
+    "toastProductUpdated": "Product updated",
+    "toastProductDeleted": "Product deleted"
   },
   "purchases": {
     "title": "Purchases",
@@ -299,7 +308,8 @@
       "supplierUnknown": "Supplier not specified",
       "infoBanner": "Costs below use the CURRENT buying price of each product, not the price on the day of this purchase.",
       "totalUnits": "Total ({{count}} units)"
-    }
+    },
+    "toastRecorded": "Purchase recorded and stock updated"
   },
   "suppliers": {
     "title": "Suppliers",
@@ -348,7 +358,10 @@
       "outOfStock": "Out of Stock",
       "remaining": "{{count}} remaining",
       "available": "{{count}} available"
-    }
+    },
+    "toastAdded": "Supplier added",
+    "toastUpdated": "Supplier information updated",
+    "toastDeleted": "Supplier deleted"
   },
   "customers": {
     "title": "Customers",
@@ -406,7 +419,10 @@
         "cancelled": "Cancelled",
         "refunded": "Refunded"
       }
-    }
+    },
+    "toastAdded": "Customer added",
+    "toastUpdated": "Customer information updated",
+    "toastDeleted": "Customer deleted"
   },
   "reports": {
     "title": "Reports",
@@ -552,7 +568,10 @@
       "marketing": "Marketing",
       "taxes": "Government Tax",
       "other": "Other"
-    }
+    },
+    "toastAdded": "Expense added",
+    "toastUpdated": "Expense updated",
+    "toastDeleted": "Expense deleted"
   },
   "barcode": {
     "title": "Barcode Center",
@@ -568,7 +587,8 @@
     "generate": "Generate",
     "printModeTitle": "Print Labels ({{count}})",
     "back": "Back",
-    "toastGenerated": "Barcodes generated for {{count}} products"
+    "toastGenerated": "Barcodes generated for {{count}} products",
+    "print": "Print"
   },
   "settings": {
     "subtitle": "Business, tax, and team settings",
@@ -591,7 +611,18 @@
     "interfaceLanguage": "Your Interface Language",
     "interfaceLanguageHint": "This changes the language you see only (not the whole team)",
     "team": "Team",
+    "teamCount": "Team ({{count}})",
     "addEmployee": "Add Employee",
+    "currencyOptions": {
+      "TZS": "TZS - Tanzanian Shilling",
+      "KES": "KES - Kenyan Shilling",
+      "UGX": "UGX - Ugandan Shilling",
+      "USD": "USD - US Dollar"
+    },
+    "languageOptions": {
+      "sw": "Kiswahili",
+      "en": "English"
+    },
     "toastSaved": "Settings saved",
     "employeeForm": {
       "title": "Add Employee",
@@ -641,5 +672,19 @@
       "quality_issue": "Quality Issue",
       "other": "Other"
     }
+  },
+  "aiAssistant": {
+    "pageTitle": "Business Assistant",
+    "pageSubtitle": "Ask about sales, profit, stock, and customers — in Swahili",
+    "tryAsking": "Try asking:",
+    "suggestions": {
+      "todaySales": "How much are today's sales?",
+      "topProducts": "Which products are selling most this month?",
+      "lowStock": "Which products are low on stock?",
+      "weekProfit": "How much profit this week?"
+    },
+    "analyzing": "Analyzing data...",
+    "inputPlaceholder": "Type your question...",
+    "genericError": "Something went wrong"
   }
 }

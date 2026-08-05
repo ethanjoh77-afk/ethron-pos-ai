@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { purchasesService, type RecordPurchaseInput } from '../api/purchasesService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function usePurchaseBatches() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -23,7 +24,7 @@ export function useRecordPurchase() {
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['suppliers', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Manunuzi yamerekodiwa na stock imesasishwa')
+      toast(i18n.t('purchases.toastRecorded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

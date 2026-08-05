@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { productsService, categoriesService, type ProductInput } from '../api/productsService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useProducts() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -33,7 +34,7 @@ export function useCreateCategory() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Kategoria imeongezwa')
+      toast(i18n.t('products.toastCategoryAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -49,7 +50,7 @@ export function useCreateProduct() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Bidhaa imeongezwa')
+      toast(i18n.t('products.toastProductAdded'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -64,7 +65,7 @@ export function useUpdateProduct() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Bidhaa imesasishwa')
+      toast(i18n.t('products.toastProductUpdated'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })
@@ -79,7 +80,7 @@ export function useDeleteProduct() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products', businessId] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Bidhaa imefutwa')
+      toast(i18n.t('products.toastProductDeleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

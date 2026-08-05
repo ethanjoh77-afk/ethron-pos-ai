@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import i18n from '@/i18n'
 import { aiAssistantService, type ChatMessage } from '../api/aiAssistantService'
 
 export interface DisplayMessage extends ChatMessage {
@@ -25,7 +26,7 @@ export function useAiAssistant() {
         {
           id: crypto.randomUUID(),
           role: 'assistant',
-          content: err instanceof Error ? err.message : 'Kuna hitilafu imetokea',
+          content: err instanceof Error ? err.message : i18n.t('aiAssistant.genericError'),
           isError: true,
         },
       ])
