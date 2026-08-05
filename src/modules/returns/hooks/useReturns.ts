@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { returnsService, type ReturnItemRequest } from '../api/returnsService'
 import { toast } from '@/components/ui/toast'
+import i18n from '@/i18n'
 
 export function useCompletedSales() {
   const businessId = useAuthStore((s) => s.business?.id)
@@ -44,7 +45,7 @@ export function useCreateReturn() {
       queryClient.invalidateQueries({ queryKey: ['stock_movements', businessId] })
       queryClient.invalidateQueries({ queryKey: ['already_returned_map'] })
       queryClient.invalidateQueries({ queryKey: ['dashboard_summary', businessId] })
-      toast('Marejesho yamekamilika, stock imesasishwa')
+      toast(i18n.t('returns.toastCompleted'))
     },
     onError: (err: Error) => toast(err.message, 'error'),
   })

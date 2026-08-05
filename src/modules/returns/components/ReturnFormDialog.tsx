@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Minus, Plus, Search, ArrowLeft, Loader2 } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -6,10 +7,11 @@ import { Select } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { formatCurrency, formatDateTime } from '@/lib/utils'
 import { useCompletedSales, useAlreadyReturnedMap, useCreateReturn } from '../hooks/useReturns'
-import { RETURN_REASONS } from '../constants'
+import { RETURN_REASON_VALUES } from '../constants'
 import type { SaleWithItems } from '@/types/database'
 
 export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useTranslation()
   const { data: sales = [], isLoading: salesLoading } = useCompletedSales()
   const createReturn = useCreateReturn()
 
@@ -78,7 +80,7 @@ export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: ()
     <Dialog
       open={open}
       onClose={handleClose}
-      title={selectedSale ? `Marejesho — ${selectedSale.invoice_number}` : 'Chagua Mauzo ya Kurudisha'}
+      title={selectedSale ? t('returns.returnTitle', { invoice: selectedSale.invoice_number }) : t('returns.selectSaleTitle')}
       size="lg"
     >
       {!selectedSale ? (
@@ -88,7 +90,7 @@ export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: ()
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tafuta kwa namba ya invoice au jina la mteja..."
+              placeholder={t('returns.searchSalesPlaceholder')}
               className="pl-10"
               autoFocus
             />
@@ -96,9 +98,9 @@ export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: ()
 
           <div className="max-h-[50vh] overflow-y-auto space-y-1.5">
             {salesLoading ? (
-              <p className="text-sm text-muted-foreground text-center py-8">Inapakia...</p>
+              <p className="text-sm text-muted-foreground text-center py-8">{t('returns.loading')}</p>
             ) : filteredSales.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">Hakuna mauzo yanayolingana</p>
+              <p className="text-sm text-muted-foreground text-center py-8">{t('returns.noSalesMatch')}</p>
             ) : (
               filteredSales.map((sale) => (
                 <button
@@ -126,23 +128,23 @@ export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: ()
             className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Chagua mauzo mengine
+            {t('returns.backToSales')}
           </button>
 
           <div>
-            <label className="text-xs font-medium text-foreground/80 mb-1.5 block">Sababu ya Marejesho *</label>
+            <label className="text-xs font-medium text-foreground/80 mb-1.5 block">{t('returns.reasonLabel')} *</label>
             <Select value={reason} onChange={(e) => setReason(e.target.value)} required>
-              <option value="">Chagua sababu</option>
-              {RETURN_REASONS.map((r) => (
-                <option key={r.value} value={r.value}>
-                  {r.label}
+              <option value="">{t('returns.selectReason')}</option>
+              {RETURN_REASON_VALUES.map((value) => (
+                <option key={value} value={value}>
+                  {t(`returns.reasons.${value}`)}
                 </option>
               ))}
             </Select>
           </div>
 
           <div>
-            <label className="text-xs font-medium text-foreground/80 mb-1.5 block">Chagua Bidhaa za Kurudisha *</label>
+            <label className="text-xs font-medium text-foreground/80 mb-1.5 block">{t('returns.selectItemsLabel')} *</label>
             <div className="border border-border rounded-xl divide-y divide-border max-h-[40vh] overflow-y-auto">
               {selectedSale.items.map((item) => {
                 const max = maxReturnable(item.id, item.quantity)
@@ -153,8 +155,8 @@ export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: ()
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{item.product_name}</p>
                       <p className="text-xs text-muted-foreground">
-                        Aliuziwa {item.quantity} × {formatCurrency(item.unit_price)}
-                        {max < item.quantity && ` · Tayari zimerudishwa ${item.quantity - max}`}
+                        {t('returns.soldLabel', { qty: item.quantity, price: formatCurrency(item.unit_price) })}
+                        {max < item.quantity && ` ${t('returns.alreadyReturned', { qty: item.quantity - max })}`}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -184,21 +186,18 @@ export function ReturnFormDialog({ open, onClose }: { open: boolean; onClose: ()
 
           {selectedItems.length > 0 && (
             <div className="rounded-xl bg-muted/50 p-3 flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Jumla ya Marejesho ({selectedItems.length} bidhaa)</span>
+              <span className="text-muted-foreground">{t('returns.totalRefundCount', { count: selectedItems.length })}</span>
               <span className="font-semibold">{formatCurrency(totalRefund)}</span>
             </div>
           )}
 
           <div className="flex justify-end gap-2 pt-2 border-t border-border">
-            <Button variant="ghost" onClick={handleClose}>
-              Ghairi
+            <Button type="button" variant="ghost" onClick={handleClose}>
+              {t('common.cancel')}
             </Button>
-            <Button
-              onClick={handleSubmit}
-              disabled={selectedItems.length === 0 || !reason || createReturn.isPending}
-            >
+            <Button onClick={handleSubmit} disabled={selectedItems.length === 0 || !reason || createReturn.isPending}>
               {createReturn.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-              Kamilisha Marejesho
+              {t('returns.completeReturn')}
             </Button>
           </div>
         </div>
