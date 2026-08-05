@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { formatCurrency, formatDateTime } from '@/lib/utils'
@@ -9,19 +10,20 @@ interface PurchaseDetailDialogProps {
 }
 
 export function PurchaseDetailDialog({ batch, onClose }: PurchaseDetailDialogProps) {
+  const { t } = useTranslation()
   return (
     <Dialog
       open={!!batch}
       onClose={onClose}
-      title={`Manunuzi — ${batch?.reference ?? ''}`}
-      description={batch ? `${formatDateTime(batch.createdAt)} · ${batch.supplierNames.join(', ') || 'Msambazaji hajabainishwa'}` : undefined}
+      title={t('purchases.detail.titlePrefix', { reference: batch?.reference ?? '' })}
+      description={batch ? `${formatDateTime(batch.createdAt)} · ${batch.supplierNames.join(', ') || t('purchases.detail.supplierUnknown')}` : undefined}
       size="lg"
     >
       {batch && (
         <div className="space-y-3">
           <div className="flex items-start gap-2 text-xs text-muted-foreground bg-muted/50 rounded-xl p-3">
             <Info className="h-4 w-4 shrink-0 mt-0.5" />
-            <p>Gharama hapa chini zinatumia bei ya SASA ya ununuzi ya kila bidhaa, si bei iliyokuwepo siku ya manunuzi haya.</p>
+            <p>{t('purchases.detail.infoBanner')}</p>
           </div>
 
           <div className="space-y-2 max-h-[50vh] overflow-y-auto">
@@ -40,7 +42,7 @@ export function PurchaseDetailDialog({ batch, onClose }: PurchaseDetailDialogPro
           </div>
 
           <div className="flex justify-between pt-2 border-t border-border text-sm font-semibold">
-            <span>Jumla ({batch.totalQuantity} vipande)</span>
+            <span>{t('purchases.detail.totalUnits', { count: batch.totalQuantity })}</span>
             <span>{formatCurrency(batch.totalCost)}</span>
           </div>
         </div>

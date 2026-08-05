@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ImagePlus, X, Loader2 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/stores/authStore'
@@ -14,6 +15,7 @@ const MAX_SIZE_MB = 5
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 export function ProductImageUpload({ value, onChange }: ProductImageUploadProps) {
+  const { t } = useTranslation()
   const businessId = useAuthStore((s) => s.business?.id)
   const inputRef = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
@@ -22,11 +24,11 @@ export function ProductImageUpload({ value, onChange }: ProductImageUploadProps)
     if (!file || !businessId) return
 
     if (!ACCEPTED_TYPES.includes(file.type)) {
-      toast('Tumia picha ya JPG, PNG, au WEBP pekee', 'error')
+      toast(t('products.imageUpload.invalidType'), 'error')
       return
     }
     if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-      toast(`Picha isizidi ${MAX_SIZE_MB}MB`, 'error')
+      toast(t('products.imageUpload.tooLarge', { size: MAX_SIZE_MB }), 'error')
       return
     }
 
@@ -44,7 +46,7 @@ export function ProductImageUpload({ value, onChange }: ProductImageUploadProps)
       const { data } = supabase.storage.from('product-images').getPublicUrl(path)
       onChange(data.publicUrl)
     } catch (err) {
-      toast(err instanceof Error ? err.message : 'Imeshindwa kupakia picha', 'error')
+      toast(err instanceof Error ? err.message : t('products.imageUpload.uploadFailed'), 'error')
     } finally {
       setIsUploading(false)
       if (inputRef.current) inputRef.current.value = ''
@@ -61,12 +63,12 @@ export function ProductImageUpload({ value, onChange }: ProductImageUploadProps)
       >
         {value ? (
           <>
-            <img src={value} alt="Bidhaa" className="h-full w-full object-cover" />
+            <img src={value} alt={t('products.imageUpload.alt')} className="h-full w-full object-cover" />
             <button
               type="button"
               onClick={() => onChange(null)}
               className="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80"
-              aria-label="Ondoa picha"
+              aria-label={t('products.imageUpload.remove')}
             >
               <X className="h-3 w-3" />
             </button>
@@ -85,9 +87,9 @@ export function ProductImageUpload({ value, onChange }: ProductImageUploadProps)
           disabled={isUploading}
           className="text-xs font-medium px-3 py-1.5 rounded-lg border border-input hover:bg-muted transition disabled:opacity-50"
         >
-          {value ? 'Badilisha Picha' : 'Pakia Picha'}
+          {value ? t('products.imageUpload.change') : t('products.imageUpload.upload')}
         </button>
-        <p className="text-xs text-muted-foreground mt-1.5">JPG, PNG, au WEBP — chini ya {MAX_SIZE_MB}MB</p>
+        <p className="text-xs text-muted-foreground mt-1.5">{t('products.imageUpload.hint', { size: MAX_SIZE_MB })}</p>
         <input
           ref={inputRef}
           type="file"

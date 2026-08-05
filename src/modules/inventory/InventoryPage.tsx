@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, PackageSearch, ArrowUpCircle, ArrowDownCircle, SlidersHorizontal, PlayCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -7,17 +8,18 @@ import { useStockMovements } from './hooks/useInventory'
 import { StockAdjustmentDialog } from './components/StockAdjustmentDialog'
 import type { StockMovementType } from '@/types/database'
 
-const MOVEMENT_META: Record<StockMovementType, { label: string; icon: typeof ArrowUpCircle; variant: 'success' | 'danger' | 'warning' | 'muted' | 'default' }> = {
-  opening: { label: 'Stock ya Ufunguzi', icon: PlayCircle, variant: 'muted' },
-  stock_in: { label: 'Stock In', icon: ArrowUpCircle, variant: 'success' },
-  stock_out: { label: 'Stock Out', icon: ArrowDownCircle, variant: 'danger' },
-  adjustment: { label: 'Marekebisho', icon: SlidersHorizontal, variant: 'warning' },
-  sale: { label: 'Mauzo', icon: ArrowDownCircle, variant: 'default' },
-  return: { label: 'Marejesho', icon: ArrowUpCircle, variant: 'default' },
-  transfer: { label: 'Uhamisho', icon: SlidersHorizontal, variant: 'muted' },
+const MOVEMENT_META: Record<StockMovementType, { key: string; icon: typeof ArrowUpCircle; variant: 'success' | 'danger' | 'warning' | 'muted' | 'default' }> = {
+  opening: { key: 'opening', icon: PlayCircle, variant: 'muted' },
+  stock_in: { key: 'stock_in', icon: ArrowUpCircle, variant: 'success' },
+  stock_out: { key: 'stock_out', icon: ArrowDownCircle, variant: 'danger' },
+  adjustment: { key: 'adjustment', icon: SlidersHorizontal, variant: 'warning' },
+  sale: { key: 'sale', icon: ArrowDownCircle, variant: 'default' },
+  return: { key: 'return', icon: ArrowUpCircle, variant: 'default' },
+  transfer: { key: 'transfer', icon: SlidersHorizontal, variant: 'muted' },
 }
 
 export default function InventoryPage() {
+  const { t } = useTranslation()
   const { data: movements = [], isLoading } = useStockMovements()
   const [dialogOpen, setDialogOpen] = useState(false)
 
@@ -25,24 +27,24 @@ export default function InventoryPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-lg font-semibold">Hifadhi ya Bidhaa</h1>
-          <p className="text-sm text-muted-foreground">Historia ya stock in/out na marekebisho</p>
+          <h1 className="text-lg font-semibold">{t('inventory.title')}</h1>
+          <p className="text-sm text-muted-foreground">{t('inventory.subtitle')}</p>
         </div>
         <Button onClick={() => setDialogOpen(true)}>
           <Plus className="h-4 w-4" />
-          Sasisha Stock
+          {t('inventory.updateStock')}
         </Button>
       </div>
 
       <div className="glass-card overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-sm text-muted-foreground">Inapakia...</div>
+          <div className="py-16 text-center text-sm text-muted-foreground">{t('inventory.loading')}</div>
         ) : movements.length === 0 ? (
           <div className="py-16 flex flex-col items-center text-center px-6">
             <PackageSearch className="h-8 w-8 text-muted-foreground mb-2" />
-            <p className="text-sm font-medium">Bado hakuna historia ya stock</p>
+            <p className="text-sm font-medium">{t('inventory.noHistory')}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Historia itaonekana hapa mara bidhaa zitakapoongezwa au stock kusasishwa.
+              {t('inventory.noHistoryHint')}
             </p>
           </div>
         ) : (
@@ -50,12 +52,12 @@ export default function InventoryPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Tarehe</th>
-                  <th className="px-4 py-3 font-medium">Bidhaa</th>
-                  <th className="px-4 py-3 font-medium">Aina</th>
-                  <th className="px-4 py-3 font-medium text-right">Kiasi</th>
-                  <th className="px-4 py-3 font-medium text-right">Kabla → Baada</th>
-                  <th className="px-4 py-3 font-medium">Sababu</th>
+                  <th className="px-4 py-3 font-medium">{t('inventory.table.date')}</th>
+                  <th className="px-4 py-3 font-medium">{t('inventory.table.product')}</th>
+                  <th className="px-4 py-3 font-medium">{t('inventory.table.type')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('inventory.table.quantity')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('inventory.table.beforeAfter')}</th>
+                  <th className="px-4 py-3 font-medium">{t('inventory.table.reason')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -75,7 +77,7 @@ export default function InventoryPage() {
                       <td className="px-4 py-3">
                         <Badge variant={meta.variant}>
                           <Icon className="h-3 w-3" />
-                          {meta.label}
+                          {t(`inventory.movementTypes.${meta.key}`)}
                         </Badge>
                       </td>
                       <td className={`px-4 py-3 text-right font-medium ${m.quantity < 0 ? 'text-danger' : 'text-success'}`}>

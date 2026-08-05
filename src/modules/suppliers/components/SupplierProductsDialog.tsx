@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Package } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
@@ -11,6 +12,7 @@ interface SupplierProductsDialogProps {
 }
 
 export function SupplierProductsDialog({ supplier, onClose }: SupplierProductsDialogProps) {
+  const { t } = useTranslation()
   const { data: products = [], isLoading } = useSupplierProducts(supplier?.id ?? null)
 
   const stockValue = products.reduce((sum, p) => sum + p.current_stock * p.buying_price, 0)
@@ -19,18 +21,18 @@ export function SupplierProductsDialog({ supplier, onClose }: SupplierProductsDi
     <Dialog
       open={!!supplier}
       onClose={onClose}
-      title={`Bidhaa za — ${supplier?.name ?? ''}`}
-      description={`Bidhaa ${products.length} · Thamani ya stock: ${formatCurrency(stockValue)}`}
+      title={t('suppliers.productsDialog.titlePrefix', { name: supplier?.name ?? '' })}
+      description={t('suppliers.productsDialog.descriptionSummary', { count: products.length, value: formatCurrency(stockValue) })}
       size="lg"
     >
       {isLoading ? (
-        <p className="py-10 text-sm text-muted-foreground text-center">Inapakia...</p>
+        <p className="py-10 text-sm text-muted-foreground text-center">{t('suppliers.productsDialog.loading')}</p>
       ) : products.length === 0 ? (
         <div className="py-10 flex flex-col items-center text-center">
           <Package className="h-8 w-8 text-muted-foreground mb-2" />
-          <p className="text-sm font-medium">Bado hakuna bidhaa</p>
+          <p className="text-sm font-medium">{t('suppliers.productsDialog.noProducts')}</p>
           <p className="text-xs text-muted-foreground mt-1">
-            Msambazaji huyu bado hajahusishwa na bidhaa yoyote. Unaweza kuunganisha bidhaa naye kwenye ukurasa wa Bidhaa.
+            {t('suppliers.productsDialog.noProductsHint')}
           </p>
         </div>
       ) : (
@@ -50,11 +52,11 @@ export function SupplierProductsDialog({ supplier, onClose }: SupplierProductsDi
                 <div className="text-right shrink-0">
                   <p className="font-medium text-sm">{formatCurrency(p.selling_price)}</p>
                   {isOut ? (
-                    <Badge variant="danger">Imeisha</Badge>
+                    <Badge variant="danger">{t('suppliers.productsDialog.outOfStock')}</Badge>
                   ) : isLow ? (
-                    <Badge variant="warning">{p.current_stock} zimebaki</Badge>
+                    <Badge variant="warning">{t('suppliers.productsDialog.remaining', { count: p.current_stock })}</Badge>
                   ) : (
-                    <span className="text-xs text-muted-foreground">{p.current_stock} zipo</span>
+                    <span className="text-xs text-muted-foreground">{t('suppliers.productsDialog.available', { count: p.current_stock })}</span>
                   )}
                 </div>
               </div>

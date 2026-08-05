@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, Loader2 } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Input, Label, Textarea } from '@/components/ui/input'
@@ -37,6 +38,7 @@ const emptyForm = {
 }
 
 export function ProductFormDialog({ open, onClose, product }: ProductFormDialogProps) {
+  const { t } = useTranslation()
   const isEditing = !!product
   const businessId = useAuthStore((s) => s.business?.id)
   const { data: categories = [] } = useCategories()
@@ -147,12 +149,12 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
       <Dialog
         open={open}
         onClose={onClose}
-        title={isEditing ? 'Hariri Bidhaa' : 'Ongeza Bidhaa Mpya'}
+        title={isEditing ? t('products.form.editTitle') : t('products.form.addTitle')}
         size="lg"
       >
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <Label>Picha ya Bidhaa</Label>
+            <Label>{t('products.form.image')}</Label>
             <ProductImageUpload
               value={form.image_url}
               onChange={(url) => update('image_url', url)}
@@ -161,19 +163,19 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <Label>Jina la Bidhaa *</Label>
+              <Label>{t('products.form.name')}</Label>
               <Input value={form.name} onChange={(e) => update('name', e.target.value)} required autoFocus />
             </div>
 
             <div>
-              <Label>Kategoria *</Label>
+              <Label>{t('products.form.category')}</Label>
               <div className="flex gap-2">
                 <Select
                   value={form.category_id}
                   onChange={(e) => update('category_id', e.target.value)}
                   required
                 >
-                  <option value="">Chagua kategoria</option>
+                  <option value="">{t('products.form.selectCategory')}</option>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
@@ -187,9 +189,9 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
             </div>
 
             <div>
-              <Label>SKU (inatengenezwa kiotomatiki)</Label>
+              <Label>{t('products.form.sku')}</Label>
               <Input
-                value={skuLoading ? 'Inatengeneza...' : skuPreview}
+                value={skuLoading ? t('products.form.skuGenerating') : skuPreview}
                 readOnly
                 disabled
                 className="bg-muted font-mono"
@@ -197,17 +199,17 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
             </div>
 
             <div>
-              <Label>Barcode (hiari)</Label>
-              <Input value={form.barcode} onChange={(e) => update('barcode', e.target.value)} placeholder="Weka au skani baadaye" />
+              <Label>{t('products.form.barcode')}</Label>
+              <Input value={form.barcode} onChange={(e) => update('barcode', e.target.value)} placeholder={t('products.form.barcodePlaceholder')} />
             </div>
 
             <div>
-              <Label>Brand</Label>
+              <Label>{t('products.form.brand')}</Label>
               <Input value={form.brand} onChange={(e) => update('brand', e.target.value)} />
             </div>
 
             <div>
-              <Label>Bei ya Ununuzi</Label>
+              <Label>{t('products.form.buyingPrice')}</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -218,7 +220,7 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
             </div>
 
             <div>
-              <Label>Bei ya Kuuza *</Label>
+              <Label>{t('products.form.sellingPrice')}</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -231,7 +233,7 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
 
             {!isEditing && (
               <div>
-                <Label>Stock ya Ufunguzi</Label>
+                <Label>{t('products.form.openingStock')}</Label>
                 <Input
                   type="number"
                   min="0"
@@ -242,7 +244,7 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
             )}
 
             <div>
-              <Label>Kiwango cha Chini (Min Stock)</Label>
+              <Label>{t('products.form.minStock')}</Label>
               <Input
                 type="number"
                 min="0"
@@ -252,7 +254,7 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
             </div>
 
             <div>
-              <Label>Kiwango cha Juu (Max Stock)</Label>
+              <Label>{t('products.form.maxStock')}</Label>
               <Input
                 type="number"
                 min="0"
@@ -262,47 +264,47 @@ export function ProductFormDialog({ open, onClose, product }: ProductFormDialogP
             </div>
 
             <div>
-              <Label>Rangi</Label>
+              <Label>{t('products.form.color')}</Label>
               <Input value={form.color} onChange={(e) => update('color', e.target.value)} />
             </div>
 
             <div>
-              <Label>Ukubwa (Size)</Label>
+              <Label>{t('products.form.size')}</Label>
               <Input value={form.size} onChange={(e) => update('size', e.target.value)} />
             </div>
 
             <div>
-              <Label>Uzito (kg)</Label>
+              <Label>{t('products.form.weight')}</Label>
               <Input type="number" step="0.001" min="0" value={form.weight} onChange={(e) => update('weight', e.target.value)} />
             </div>
 
             <div>
-              <Label>Tarehe ya Mwisho (hiari)</Label>
+              <Label>{t('products.form.expiryDate')}</Label>
               <Input type="date" value={form.expiry_date} onChange={(e) => update('expiry_date', e.target.value)} />
             </div>
 
             <div>
-              <Label>Hali</Label>
+              <Label>{t('products.form.status')}</Label>
               <Select value={form.status} onChange={(e) => update('status', e.target.value as Product['status'])}>
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-                <option value="discontinued">Discontinued</option>
+                <option value="active">{t('products.form.statusActive')}</option>
+                <option value="inactive">{t('products.form.statusInactive')}</option>
+                <option value="discontinued">{t('products.form.statusDiscontinued')}</option>
               </Select>
             </div>
 
             <div className="sm:col-span-2">
-              <Label>Maelezo</Label>
+              <Label>{t('products.form.description')}</Label>
               <Textarea rows={3} value={form.description} onChange={(e) => update('description', e.target.value)} />
             </div>
           </div>
 
           <div className="flex justify-end gap-2 pt-2 border-t border-border">
             <Button type="button" variant="ghost" onClick={onClose}>
-              Ghairi
+              {t('common.cancel')}
             </Button>
             <Button type="submit" disabled={isSaving || (!isEditing && !skuPreview)}>
               {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
-              {isEditing ? 'Hifadhi Mabadiliko' : 'Ongeza Bidhaa'}
+              {isEditing ? t('products.form.saveChanges') : t('products.form.addProduct')}
             </Button>
           </div>
         </form>

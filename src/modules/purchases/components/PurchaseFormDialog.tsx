@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Loader2, Plus, Trash2, Info } from 'lucide-react'
 import { Dialog } from '@/components/ui/dialog'
 import { Input, Label, Textarea } from '@/components/ui/input'
@@ -23,6 +24,7 @@ interface PurchaseFormDialogProps {
 }
 
 export function PurchaseFormDialog({ open, onClose }: PurchaseFormDialogProps) {
+  const { t } = useTranslation()
   const { data: products = [] } = useProducts()
   const { data: suppliers = [] } = useSuppliers()
   const recordPurchase = useRecordPurchase()
@@ -102,54 +104,50 @@ export function PurchaseFormDialog({ open, onClose }: PurchaseFormDialogProps) {
   }
 
   return (
-    <Dialog open={open} onClose={resetAndClose} title="Rekodi Manunuzi Mapya" description="Ongeza bidhaa zilizonunuliwa; stock itaongezwa moja kwa moja" size="lg">
+    <Dialog open={open} onClose={resetAndClose} title={t('purchases.form.title')} description={t('purchases.form.description')} size="lg">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="flex items-start gap-2 text-xs text-muted-foreground bg-muted/50 rounded-xl p-3">
           <Info className="h-4 w-4 shrink-0 mt-0.5" />
-          <p>
-            Hakuna jedwali maalum la "purchases" kwenye database — manunuzi haya yatarekodiwa kwenye stock ledger
-            (stock_movements) na kuongeza stock ya bidhaa moja kwa moja. Bei ya ununuzi utakayoingiza hapa itahifadhiwa
-            tu kama utaweka alama "Sasisha bei ya ununuzi" hapa chini.
-          </p>
+          <p>{t('purchases.form.infoBanner')}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Msambazaji (hiari)</Label>
+            <Label>{t('purchases.form.supplier')}</Label>
             <Select value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
-              <option value="">— Hakuna —</option>
+              <option value="">{t('purchases.form.noneOption')}</option>
               {suppliers.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
               ))}
             </Select>
           </div>
           <div>
-            <Label>Nambari ya Ankara/PO (hiari)</Label>
-            <Input value={reference} onChange={(e) => setReference(e.target.value)} placeholder="Itatengenezwa kiotomatiki ikiachwa wazi" />
+            <Label>{t('purchases.form.reference')}</Label>
+            <Input value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t('purchases.form.referencePlaceholder')} />
           </div>
         </div>
 
         <div>
-          <Label>Maelezo (hiari)</Label>
-          <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="mfano: Manunuzi ya wiki hii..." />
+          <Label>{t('purchases.form.notes')}</Label>
+          <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('purchases.form.notesPlaceholder')} />
         </div>
 
         <div className="border border-border rounded-xl p-3 space-y-3">
-          <Label>Ongeza Bidhaa</Label>
+          <Label>{t('purchases.form.addProducts')}</Label>
           <div className="grid grid-cols-[1fr_100px_120px_auto] gap-2 items-end">
             <div>
               <Select value={stagingProductId} onChange={(e) => handleProductPick(e.target.value)}>
-                <option value="">Chagua bidhaa</option>
+                <option value="">{t('purchases.form.selectProduct')}</option>
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>{p.name} ({p.sku})</option>
                 ))}
               </Select>
             </div>
-            <Input type="number" min="0.01" step="0.01" value={stagingQuantity} onChange={(e) => setStagingQuantity(e.target.value)} placeholder="Idadi" />
-            <Input type="number" min="0" step="0.01" value={stagingUnitCost} onChange={(e) => setStagingUnitCost(e.target.value)} placeholder="Bei/kipande" />
+            <Input type="number" min="0.01" step="0.01" value={stagingQuantity} onChange={(e) => setStagingQuantity(e.target.value)} placeholder={t('purchases.form.quantityPlaceholder')} />
+            <Input type="number" min="0" step="0.01" value={stagingUnitCost} onChange={(e) => setStagingUnitCost(e.target.value)} placeholder={t('purchases.form.unitCostPlaceholder')} />
             <Button type="button" size="sm" onClick={addItem} disabled={!stagingProductId}>
               <Plus className="h-3.5 w-3.5" />
-              Ongeza
+              {t('purchases.form.add')}
             </Button>
           </div>
 
@@ -184,23 +182,23 @@ export function PurchaseFormDialog({ open, onClose }: PurchaseFormDialogProps) {
             </div>
           )}
 
-          {items.length === 0 && <p className="text-xs text-muted-foreground text-center py-2">Bado hakuna bidhaa zilizoongezwa</p>}
+          {items.length === 0 && <p className="text-xs text-muted-foreground text-center py-2">{t('purchases.form.noItems')}</p>}
         </div>
 
         <label className="flex items-center gap-2 text-sm cursor-pointer">
           <input type="checkbox" checked={updateBuyingPrice} onChange={(e) => setUpdateBuyingPrice(e.target.checked)} className="h-4 w-4 rounded border-border" />
-          Sasisha bei ya ununuzi ya bidhaa kiotomatiki (inapendekezwa)
+          {t('purchases.form.updateBuyingPrice')}
         </label>
 
         <div className="flex items-center justify-between pt-2 border-t border-border">
           <p className="text-sm text-muted-foreground">
-            Jumla ya Manunuzi: <span className="font-semibold text-foreground">{formatCurrency(total)}</span>
+            {t('purchases.form.totalPurchase')} <span className="font-semibold text-foreground">{formatCurrency(total)}</span>
           </p>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" onClick={resetAndClose}>Ghairi</Button>
+            <Button type="button" variant="outline" onClick={resetAndClose}>{t('common.cancel')}</Button>
             <Button type="submit" disabled={items.length === 0 || recordPurchase.isPending}>
               {recordPurchase.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              Hifadhi Manunuzi
+              {t('purchases.form.save')}
             </Button>
           </div>
         </div>

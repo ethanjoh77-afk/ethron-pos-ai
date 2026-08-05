@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, Search, Pencil, Trash2, Users2, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,6 +13,7 @@ import type { Supplier } from '@/types/database'
 import type { SupplierWithStats } from './api/suppliersService'
 
 export default function SuppliersPage() {
+  const { t } = useTranslation()
   const { data: suppliers = [], isLoading } = useSuppliers()
   const deleteSupplier = useDeleteSupplier()
 
@@ -42,12 +44,12 @@ export default function SuppliersPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-lg font-semibold">Wasambazaji</h1>
-          <p className="text-sm text-muted-foreground">{suppliers.length} wasambazaji wamesajiliwa</p>
+          <h1 className="text-lg font-semibold">{t('suppliers.title')}</h1>
+          <p className="text-sm text-muted-foreground">{t('suppliers.subtitle', { count: suppliers.length })}</p>
         </div>
         <Button onClick={openCreateForm}>
           <Plus className="h-4 w-4" />
-          Ongeza Msambazaji
+          {t('suppliers.addSupplier')}
         </Button>
       </div>
 
@@ -56,31 +58,31 @@ export default function SuppliersPage() {
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Tafuta kwa jina, simu, au barua pepe..."
+          placeholder={t('suppliers.searchPlaceholder')}
           className="pl-10"
         />
       </div>
 
       <div className="glass-card overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-sm text-muted-foreground">Inapakia...</div>
+          <div className="py-16 text-center text-sm text-muted-foreground">{t('suppliers.loading')}</div>
         ) : filtered.length === 0 ? (
           <div className="py-16 flex flex-col items-center text-center px-6">
             <Users2 className="h-8 w-8 text-muted-foreground mb-2" />
-            <p className="text-sm font-medium">Hakuna wasambazaji wanaolingana</p>
-            <p className="text-xs text-muted-foreground mt-1">Jaribu kubadilisha utafutaji au ongeza msambazaji mpya.</p>
+            <p className="text-sm font-medium">{t('suppliers.noSuppliersFound')}</p>
+            <p className="text-xs text-muted-foreground mt-1">{t('suppliers.noSuppliersHint')}</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Msambazaji</th>
-                  <th className="px-4 py-3 font-medium">Mawasiliano</th>
-                  <th className="px-4 py-3 font-medium text-right">Bidhaa</th>
-                  <th className="px-4 py-3 font-medium text-right">Thamani ya Stock</th>
-                  <th className="px-4 py-3 font-medium">Hali</th>
-                  <th className="px-4 py-3 font-medium text-right">Vitendo</th>
+                  <th className="px-4 py-3 font-medium">{t('suppliers.table.supplier')}</th>
+                  <th className="px-4 py-3 font-medium">{t('suppliers.table.contact')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('suppliers.table.products')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('suppliers.table.stockValue')}</th>
+                  <th className="px-4 py-3 font-medium">{t('suppliers.table.status')}</th>
+                  <th className="px-4 py-3 font-medium text-right">{t('suppliers.table.actions')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -98,21 +100,21 @@ export default function SuppliersPage() {
                     <td className="px-4 py-3 text-right">{s.productCount}</td>
                     <td className="px-4 py-3 text-right font-medium">{formatCurrency(s.stockValue)}</td>
                     <td className="px-4 py-3">
-                      {s.is_active ? <Badge variant="success">Hai</Badge> : <Badge variant="muted">Sio Hai</Badge>}
+                      {s.is_active ? <Badge variant="success">{t('suppliers.active')}</Badge> : <Badge variant="muted">{t('suppliers.inactive')}</Badge>}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <Button variant="ghost" size="icon" onClick={() => setProductsSupplier(s)} aria-label="Bidhaa">
+                        <Button variant="ghost" size="icon" onClick={() => setProductsSupplier(s)} aria-label={t('suppliers.productsAria')}>
                           <Package className="h-3.5 w-3.5" />
                         </Button>
-                        <Button variant="ghost" size="icon" onClick={() => openEditForm(s)} aria-label="Hariri">
+                        <Button variant="ghost" size="icon" onClick={() => openEditForm(s)} aria-label={t('suppliers.editAria')}>
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
                           onClick={() => setDeletingSupplier(s)}
-                          aria-label="Futa"
+                          aria-label={t('suppliers.deleteAria')}
                           className="hover:text-danger"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -140,9 +142,9 @@ export default function SuppliersPage() {
             setDeletingSupplier(null)
           }
         }}
-        title="Futa Msambazaji"
-        description={`Una uhakika unataka kufuta "${deletingSupplier?.name}"? Bidhaa ${deletingSupplier?.productCount ?? 0} zilizounganishwa naye hazitafutwa, zitabaki bila msambazaji.`}
-        confirmLabel="Futa"
+        title={t('suppliers.deleteTitle')}
+        description={t('suppliers.deleteConfirm', { name: deletingSupplier?.name, count: deletingSupplier?.productCount ?? 0 })}
+        confirmLabel={t('common.delete')}
         isLoading={deleteSupplier.isPending}
       />
     </div>

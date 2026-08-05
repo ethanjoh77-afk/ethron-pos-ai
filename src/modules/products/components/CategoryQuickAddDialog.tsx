@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Dialog } from '@/components/ui/dialog'
 import { Input, Label } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,7 @@ export function CategoryQuickAddDialog({
   onClose: () => void
   onCreated: (category: Category) => void
 }) {
+  const { t } = useTranslation()
   const [name, setName] = useState('')
   const [skuPrefix, setSkuPrefix] = useState('')
   const createCategory = useCreateCategory()
@@ -30,29 +32,29 @@ export function CategoryQuickAddDialog({
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title="Ongeza Kategoria" size="sm">
+    <Dialog open={open} onClose={onClose} title={t('products.categoryDialog.title')} size="sm">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <Label>Jina la Kategoria</Label>
-          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="mfano: Vipodozi" required />
+          <Label>{t('products.categoryDialog.name')}</Label>
+          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('products.categoryDialog.namePlaceholder')} required />
         </div>
         <div>
-          <Label>Kifupi cha SKU</Label>
+          <Label>{t('products.categoryDialog.skuPrefix')}</Label>
           <Input
             value={skuPrefix}
             onChange={(e) => setSkuPrefix(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-            placeholder="mfano: COS"
+            placeholder={t('products.categoryDialog.skuPrefixPlaceholder')}
             maxLength={6}
             required
           />
-          <p className="text-xs text-muted-foreground mt-1">Itatumika kama COS-0001, COS-0002...</p>
+          <p className="text-xs text-muted-foreground mt-1">{t('products.categoryDialog.skuPrefixHint')}</p>
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Ghairi
+            {t('common.cancel')}
           </Button>
           <Button type="submit" disabled={createCategory.isPending}>
-            Hifadhi
+            {t('common.save')}
           </Button>
         </div>
       </form>
