@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { Loader2, Lock, Mail, Store } from 'lucide-react'
 import { useAuthStore } from '@/stores/authStore'
 import { cn } from '@/lib/utils'
@@ -96,6 +96,13 @@ export default function LoginPage() {
               {t('auth.signIn')}
             </button>
           </form>
+
+          <p className="text-xs text-muted-foreground text-center mt-5">
+            {t('auth.noAccount')}{' '}
+            <Link to="/register" className="text-primary font-medium hover:underline">
+              {t('auth.tryDemoLink')}
+            </Link>
+          </p>
         </div>
 
         <div className="mt-6 flex justify-center gap-2 text-xs text-muted-foreground">

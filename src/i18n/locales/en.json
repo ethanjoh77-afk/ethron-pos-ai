@@ -34,7 +34,27 @@
     "email": "Email",
     "password": "Password",
     "welcomeBack": "Welcome back",
-    "signInSubtitle": "Sign in to manage your store"
+    "signInSubtitle": "Sign in to manage your store",
+    "noAccount": "Don't have an account?",
+    "tryDemoLink": "Try free demo",
+    "register": {
+      "title": "Create Trial Account",
+      "subtitle": "Explore the entire system free, before you decide to buy",
+      "demoNote": "This creates a free trial account preloaded with sample products, sales, customers, and reports — so you can see exactly how Ethron POS works before buying.",
+      "businessName": "Business Name",
+      "businessNamePlaceholder": "e.g. Duka la Baraka",
+      "fullName": "Your Full Name",
+      "fullNamePlaceholder": "e.g. Juma Ally",
+      "phone": "Phone (optional)",
+      "phonePlaceholder": "07XXXXXXXX",
+      "submit": "Create Free Trial Account",
+      "creatingAccount": "Creating your account...",
+      "seedingData": "Preparing sample data for you...",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in",
+      "confirmEmailNotice": "Check your email to confirm your account, then sign in.",
+      "passwordHint": "At least 6 characters"
+    }
   },
   "dashboard": {
     "title": "Dashboard",

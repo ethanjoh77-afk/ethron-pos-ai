@@ -44,7 +44,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/expenses', labelKey: 'nav.expenses', icon: Receipt, roles: ['owner', 'admin', 'manager'] },
   { to: '/returns', labelKey: 'nav.returns', icon: Undo2 },
   { to: '/barcode', labelKey: 'nav.barcodeCenter', icon: ScanBarcode },
-  { to: '/ai-assistant', labelKey: 'nav.aiAssistant', icon: Sparkles, badge: 'comingSoon' },
+  { to: '/ai-assistant', labelKey: 'nav.aiAssistant', icon: Sparkles },
   { to: '/settings', labelKey: 'nav.settings', icon: Settings, roles: ['owner', 'admin'] },
 ]
 

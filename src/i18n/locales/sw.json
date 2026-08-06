@@ -34,7 +34,27 @@
     "email": "Barua pepe",
     "password": "Nenosiri",
     "welcomeBack": "Karibu tena",
-    "signInSubtitle": "Ingia kusimamia duka lako"
+    "signInSubtitle": "Ingia kusimamia duka lako",
+    "noAccount": "Huna akaunti?",
+    "tryDemoLink": "Jaribu Demo Bure",
+    "register": {
+      "title": "Fungua Akaunti ya Majaribio",
+      "subtitle": "Chunguza mfumo mzima bure, kabla hujaamua kununua",
+      "demoNote": "Hii itaunda akaunti ya majaribio bure yenye bidhaa, mauzo, wateja, na ripoti za mfano zilizojazwa tayari — ili uone jinsi Ethron POS inavyofanya kazi kabla ya kununua.",
+      "businessName": "Jina la Biashara",
+      "businessNamePlaceholder": "mfano: Duka la Baraka",
+      "fullName": "Jina Lako Kamili",
+      "fullNamePlaceholder": "mfano: Juma Ally",
+      "phone": "Simu (hiari)",
+      "phonePlaceholder": "07XXXXXXXX",
+      "submit": "Fungua Akaunti Bure ya Majaribio",
+      "creatingAccount": "Inaunda akaunti yako...",
+      "seedingData": "Inaandaa data ya mfano kwa ajili yako...",
+      "haveAccount": "Una akaunti tayari?",
+      "signInLink": "Ingia",
+      "confirmEmailNotice": "Angalia barua pepe yako kuthibitisha akaunti, kisha ingia.",
+      "passwordHint": "Angalau herufi/namba 6"
+    }
   },
   "dashboard": {
     "title": "Dashibodi",

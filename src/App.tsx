@@ -4,6 +4,7 @@ import ProtectedRoute from '@/components/layout/ProtectedRoute'
 import AppShell from '@/components/layout/AppShell'
 import { ToastContainer } from '@/components/ui/toast'
 import LoginPage from '@/modules/auth/LoginPage'
+import RegisterPage from '@/modules/auth/RegisterPage'
 import DashboardPage from '@/modules/dashboard/DashboardPage'
 import PosPage from '@/modules/pos/PosPage'
 import ProductsPage from '@/modules/products/ProductsPage'
@@ -24,6 +25,7 @@ export default function App() {
       <ToastContainer />
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>
